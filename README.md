@@ -55,7 +55,25 @@ bash run_benchmark.sh minicpm5-2b hermes3-3b --skip-arena
 
 On the Jetson: stop the GUI first (`sudo systemctl stop gdm`) to free ~500 MB — everything here is headless anyway.
 
-**Adding a model**: drop an entry in `config/models.json` (path, port, ctx, prompt mode, sampling). Models over ~3.7 GB RSS won't fit inside the Hermes worker cgroup — launch the server yourself (see `harness/server_manager.mjs` for the exact detach/unified-memory pattern) and the harness will connect to your port.
+**Adding a model**: `python3 scripts/sync_zoo.py` registers **every LLM GGUF in `~/models`** (170+ models across the root, `zoo-v2`, `new-zoo`, `bench-gguf`, `llama-cpp-models` and friends) with per-model validated context/KV settings merged from the jetson-zoo-rebench manifest. It skips non-LLM files (mmproj projectors, spec-decode drafts, embedding/voice models), dedupes by file path, and never overwrites hand-tuned entries. `node harness/list_models.mjs [filter]` shows the registry.
+
+- Standing rules burned into every entry: **thinking OFF** (`chat_template_kwargs: {"enable_thinking": false}`) and a **context-filling max_tokens** — `min(8192, ctx − 512)` per model, 2,048 floor, so a family of models that "think in prose" (LFM3-1.7B, VibeThinker: observed burning the entire 2,048 budget twice in 3 questions) always has room to finish and deliver an answer. Thinking models famously burn budget in `reasoning_content` on board-reading tasks (MiniCPM5 ruminated through 14,000 tokens without emitting a move), and a silent truncation is indistinguishable from a wrong answer.
+
+Heavy models (>3.5 GB — Ornith 9B, Qwen3.5-9B, the E4B class) are marked `external_launch`: the harness won't spawn them from inside its own memory-capped scope. Launch `llama-server` yourself (pattern in `harness/server_manager.mjs`) and the suite will connect — or run `node harness/run_suite.mjs <alias> --allow-heavy` at your own risk.
+
+## Temperature: what the research says
+
+Published chess-LLM results converge on **greedy (0.0) or very low (≤ 0.3) temperature** for move generation:
+
+| Source | Setting | Finding |
+|---|---|---|
+| [Acher, *GPTs vs Chess Engines*](https://blog.mathieuacher.com/GPTsChessEloRatingLegalMoves/) — 878 games | temp 0.0 vs 0.8 | Elo **1789 vs 1573** on the same model — *"increasing temperature tends to decrease the Elo"* |
+| [ChessArena (arXiv 2509.24239)](https://arxiv.org/abs/2509.24239) | temp **0.2**, top_p 1.0 | *"optimal model performance under these configurations"* |
+| [LLM Chess (ICLR 2026, arXiv 2512.01992)](https://arxiv.org/abs/2512.01992) | temp **0.3**, top_p 1.0 | standard across 50+ models |
+| [Emergent Chess Skill (ICLR 2026)](https://openreview.net/pdf/a23fd31390bfa231481ad6d83a93c4f77d361905.pdf) | greedy vs sampled | *"greedy decoding yields slightly higher legality — deterministic bias toward high-probability tokens"* |
+| [SmolChess-style team (arXiv 2610.25356)](https://arxiv.org/html/2610.25356v1) citing Zhang et al. 2024 | low temperature | *"low-temperature decoding lets imitation models exceed the players they learn from"* |
+
+Harness defaults follow the strict end: **temp 0.0, top_p 1.0 (no nucleus truncation), top_k 40** — top_p/top_k are inert at temp 0 but matter if you sweep. `node harness/sweep_temp.mjs <alias> --temps 0,0.2,0.3,0.7,1` re-derives this empirically per model over the first 10 tests; sweep outputs land in `results/sweeptemp-<alias>.json`.
 
 ## Results
 
@@ -94,9 +112,10 @@ harness/
   verify_suite_js.mjs   chess.js ground-truth agreement check
 scripts/
   build_verify.py       python-chess proof of every ground truth
-config/models.json      model registry + arena settings
+  sync_zoo.py           register the whole ~/models zoo (settings from rebench manifest)
+config/models.json      model registry (curated + zoo groups) + arena settings
 results/                leaderboards, per-test verdicts, arena history, adhoc experiments
-run_benchmark.sh        end-to-end driver
+run_benchmark.sh        end-to-end driver (curated | zoo [N] | all | aliases)
 ```
 
 ## License

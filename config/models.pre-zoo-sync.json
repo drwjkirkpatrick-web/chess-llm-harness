@@ -1,0 +1,88 @@
+{
+  "llama_server": "~/llama.cpp/build/bin/llama-server",
+  "log_dir": "logs",
+  "results_dir": "results",
+  "models": [
+    {
+      "alias": "smollm2-chess-135m",
+      "path": "~/models/smollm2-135m-chess-Q8_0.gguf",
+      "size_hint": "0.14 GB",
+      "port": 8111,
+      "ctx": 2048,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "raw",
+      "temp": 0,
+      "max_tokens": 8,
+      "comment": "MAIN-Lab smollm2-135m chess fine-tune (the model chess-scholar/scripts/chess_eval.py was built for). Raw /completion mode — same prompt format as that eval."
+    },
+    {
+      "alias": "minicpm5-2b",
+      "path": "~/models/MiniCPM5-2B-Q4_K_M.gguf",
+      "size_hint": "1.56 GB",
+      "port": 8112,
+      "ctx": 4096,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "chat",
+      "temp": 0,
+      "max_tokens": 128,
+      "comment": "Fast general 2B, strongest small general in the zoo at suite tasks.",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "alias": "gemma-4-e2b",
+      "path": "~/models/gemma-4-E2B-it-Q4_K_M.gguf",
+      "size_hint": "1.5 GB",
+      "port": 8113,
+      "ctx": 4096,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "chat",
+      "temp": 0,
+      "max_tokens": 128,
+      "comment": "Dense MatFormer 2B instruct.",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "alias": "hermes3-3b",
+      "path": "~/models/hermes3-3b-q4_k_m.gguf",
+      "size_hint": "2.0 GB",
+      "port": 8114,
+      "ctx": 4096,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "chat",
+      "temp": 0,
+      "max_tokens": 96,
+      "comment": "Hermes-3 3B instruct (our namesake). Q5 needs 24K q4_0 on this box; Q4_K_M fits 4K f16 easily."
+    },
+    {
+      "alias": "smollm2-chess-135m-f16",
+      "path": "~/models/smollm2-135m-chess-F16.gguf",
+      "size_hint": "0.27 GB",
+      "port": 8115,
+      "ctx": 2048,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "raw",
+      "temp": 0,
+      "max_tokens": 8,
+      "comment": "F16 quant twin of the tested Q8_0 chess fine-tune — quant-sensitivity check."
+    }
+  ],
+  "arena": {
+    "games_per_pair": 2,
+    "ply_cap": 60,
+    "material_win_margin": 5,
+    "elo_k": 32,
+    "elo_init": 1000,
+    "anchor": "smollm2-chess-135m",
+    "anchor_mode": true,
+    "comment": "anchor_mode: every guest model plays the anchor opponent twice (colors swapped) instead of every pair — keeps two ≤4 GB servers from co-residing on the 8 GB Jetson."
+  }
+}

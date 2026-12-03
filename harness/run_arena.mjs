@@ -112,6 +112,17 @@ async function main() {
       for (let j = i + 1; j < aliases.length; j++) pairs.push([aliases[i], aliases[j]]);
   }
   console.log(`[arena] pairs: ${pairs.map((p) => p.join(' vs ')).join(', ')} (${arenaCfg.games_per_pair} games each, ply cap ${arenaCfg.ply_cap * 2})`);
+  const heavy = aliases.filter((a) => config.models.find((m) => m.alias === a)?.external_launch);
+  if (heavy.length && !process.argv.includes('--allow-heavy')) {
+    console.log(`[arena] skipping heavy models (external_launch): ${heavy.join(', ')} — run with --allow-heavy to include`);
+    for (const h of heavy) aliases.splice(aliases.indexOf(h), 1);
+    const before = pairs.length;
+    pairs.length = 0;
+    const kept = aliases.filter((a) => !heavy.includes(a));
+    if (anchor && kept.includes(anchor)) for (const a of kept) if (a !== anchor) pairs.push([a, anchor]);
+    else for (let i = 0; i < kept.length; i++) for (let j = i + 1; j < kept.length; j++) pairs.push([kept[i], kept[j]]);
+    if (pairs.length !== before) console.log(`[arena] ${pairs.length} pairs remain after exclusion`);
+  }
 
   for (const pair of pairs) {
     for (let g = 0; g < arenaCfg.games_per_pair; g++) {

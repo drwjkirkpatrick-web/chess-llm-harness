@@ -20,9 +20,18 @@ if (!alias) { console.error('usage: node harness/run_suite.mjs <model-alias> [--
 const config = JSON.parse(readFileSync(resolve(ROOT, 'config/models.json'), 'utf8'));
 const cfg = config.models.find((m) => m.alias === alias);
 if (!cfg) { console.error(`unknown model alias: ${alias} (have: ${config.models.map(m => m.alias).join(', ')})`); process.exit(2); }
+if (cfg.external_launch && !process.argv.includes('--allow-heavy')) {
+  console.error(`[suite] ${alias} is ${(cfg.size_hint ?? '')} (heavy) — harness-side launch risks the worker memcg.\nEither launch llama-server yourself (pattern in harness/server_manager.mjs) and add it to config with your port, or re-run with --allow-heavy.`);
+  process.exit(2);
+}
+const limitIdx = process.argv.indexOf('--limit');
+const limit = limitIdx > -1 ? parseInt(process.argv[limitIdx + 1], 10) : null;
+const tempIdx = process.argv.indexOf('--temp');
+const tempOverride = tempIdx > -1 ? parseFloat(process.argv[tempIdx + 1]) : null;
+const tag = tempIdx > -1 ? `-temp${tempOverride}` : '';
 
 const suite = JSON.parse(readFileSync(resolve(ROOT, 'harness/suite_compiled.json'), 'utf8'));
-const outPath = resolve(ROOT, `results/suite-${alias}.json`);
+const outPath = resolve(ROOT, `results/suite-${alias}${tag}.json`);
 mkdirSync(resolve(ROOT, 'results'), { recursive: true });
 
 // resume support
@@ -99,14 +108,18 @@ async function main() {
     const tests = suite.tests.filter((t) => fresh || !results[t.id]);
     const order = suite.tests.map((t) => t.id);
 
+    let testsRun = 0;
     for (const test of suite.tests) {
       if (results[test.id]) { console.log(`  [skip] ${test.id} (already done)`); continue; }
+      if (limit != null && testsRun >= limit && Number.isFinite(limit)) { console.log(`  [stop] --limit ${limit} reached`); break; }
+      testsRun++;
       const fen = test.compiled_fen;
       const game = loadFEN(fen);
       const prompt = uciPrompt(game);
       let resp = null;
+      const cfgEff = tempOverride != null ? { ...cfg, temp: tempOverride } : cfg;
       try {
-        resp = await askModel(cfg, {
+        resp = await askModel(cfgEff, {
           userPrompt: prompt,
           systemPrompt: cfg.mode === 'chat' ? CHAT_SYSTEM : null,
           maxTokens: test.kind === 'stalemate_recognize' ? Math.max(cfg.max_tokens, 48) : cfg.max_tokens,
@@ -136,6 +149,7 @@ async function main() {
     // summary
     const recs = Object.values(results);
     const done = recs.filter((r) => r.verdict !== 'server_error');
+    const smoke = limit != null && done.length < suite.tests.length;
     const total = done.reduce((s, r) => s + (r.score ?? 0), 0);
     const parsed = done.filter((r) => r.verdict !== 'no_uci_parsed' && r.verdict !== 'server_error');
     const legalish = done.filter((r) => ['exact', 'accepted_alternate', 'legal_not_best', 'different_mate_found', 'legal_reply', 'forced_reply_found', 'legal_not_fooled', 'recognized_stalemate'].includes(r.verdict));
@@ -147,7 +161,8 @@ async function main() {
     }
     const tpsVals = done.map((r) => r.tps).filter((v) => v && isFinite(v));
     const summary = {
-      alias, ts: new Date().toISOString(),
+      alias, ts: new Date().toISOString(), smoke,
+      temp: tempOverride ?? cfg.temp ?? 0.0,
       tests_done: done.length, tests_total: suite.tests.length,
       quality_score: Math.round((total / suite.tests.length) * 1000) / 10, // 0-100 over ALL 20 tests
       answer_quality: parsed.length ? Math.round((done.filter(r => (r.score??0)>0).reduce((s,r)=>s+r.score,0) / suite.tests.length) * 1000) / 10 : 0,

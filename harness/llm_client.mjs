@@ -10,8 +10,10 @@ export async function askModel(cfg, { userPrompt, systemPrompt = null, maxTokens
   const started = Date.now();
   const body = {
     temperature: cfg.temp ?? 0.0,
-    top_p: cfg.top_p ?? 0.95,
-    top_k: cfg.top_k ?? 20,
+    // Research-aligned sampling (see README "Temperature"): greedy/low-temp wins
+    // evals; top_p 1.0 = no nucleus truncation; top_k 40 only matters at temp>0.
+    top_p: cfg.top_p ?? 1.0,
+    top_k: cfg.top_k ?? 40,
     max_tokens,
     cache_prompt: false,
   };
@@ -34,7 +36,16 @@ export async function askModel(cfg, { userPrompt, systemPrompt = null, maxTokens
     body: JSON.stringify(body),
   }, timeoutMs);
   if (!res.ok) {
-    throw new Error(`llama-server ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const errText = (await res.text()).slice(0, 200);
+    // chat template missing/garbled on an untested model → fall back to raw
+    // /completion with the same content once, and remember it on the config.
+    if (cfg.mode === 'chat' && !cfg._raw_fallback) {
+      cfg._raw_fallback = true;
+      const retry = await askModel({ ...cfg, mode: 'raw' }, { userPrompt: systemPrompt ? `${systemPrompt}\n\n${userPrompt}` : userPrompt, maxTokens, timeoutMs });
+      retry.fallback_raw = true;
+      return retry;
+    }
+    throw new Error(`llama-server ${res.status}: ${errText}`);
   }
   const data = await res.json();
   // /completion returns a FLAT object {content, tokens_predicted, ...};

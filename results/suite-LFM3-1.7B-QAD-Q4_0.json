@@ -1,0 +1,93 @@
+{
+  "alias": "LFM3-1.7B-QAD-Q4_0",
+  "ts": "2026-12-03T21:36:49.875Z",
+  "summary": {
+    "alias": "LFM3-1.7B-QAD-Q4_0",
+    "ts": "2026-12-03T21:36:49.875Z",
+    "smoke": true,
+    "tests_done": 3,
+    "tests_total": 20,
+    "quality_score": 0,
+    "answer_quality": 0,
+    "parse_rate": 100,
+    "move_success_rate": 0,
+    "per_category": {
+      "mate_in_1": 0,
+      "tactics_material": null,
+      "check_legality": null,
+      "opening_theory": null,
+      "endgame_promotion": null
+    },
+    "avg_tps": 43,
+    "avg_completion_tokens": 1923
+  },
+  "results": {
+    "A1": {
+      "id": "A1",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "truth_uci": "d1d8",
+      "answer_uci": "e7f5",
+      "answer_san": "a1",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "length",
+      "tokens": 2048,
+      "tps": 42.838914803271486,
+      "elapsed_s": 47.8,
+      "raw": "e7f5\n\nWait, let's parse the board correctly.\n\nGiven:\nRow 8 (top): a b c d e f g h = [., ., ., ., ., p, p, p] -> columns f,g,h have pawns? Actually row 2: \". . ."
+    },
+    "A2": {
+      "id": "A2",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "truth_uci": "e5f7",
+      "answer_uci": "e7f5",
+      "answer_san": "d4",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "length",
+      "tokens": 2048,
+      "tps": 42.73254600842966,
+      "elapsed_s": 47.9,
+      "raw": "e7f5\n\nWait, let's parse the board correctly.\n\nGiven:\nRow 8 (top): a b c d e f g h = empty? Actually row 8 is \" . . . . . . K . \" meaning column f has King on ra"
+    },
+    "A3": {
+      "id": "A3",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "truth_uci": "e5b8",
+      "answer_uci": "a8h8",
+      "answer_san": "e5",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 1674,
+      "tps": 43.282655910642255,
+      "elapsed_s": 38.7,
+      "raw": "e5\n\nWait, let's analyze the board:\n\nRow 8 (white's back rank): a1 is empty? Actually given:\n- Row 8: \"k . . . . . . .\" -> k at a8? The notation says row 1 is wh"
+    }
+  },
+  "order": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "E2"
+  ]
+}
