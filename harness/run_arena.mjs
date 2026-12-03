@@ -55,7 +55,7 @@ async function playOneGame(pair) {
         userPrompt: uciPrompt(game),
         systemPrompt: cfg.mode === 'chat' ? CHAT_SYSTEM : null,
         maxTokens: cfg.mode === 'raw' ? 8 : Math.max(cfg.max_tokens ?? 96, 48),
-        timeoutMs: 240000,
+        timeoutMs: 600000, // arena moves: 10 min covers 14K-class budgets at slow t/s
       });
     } catch (e) {
       rec.result = `${side === white ? '0-1' : '1-0'}`;

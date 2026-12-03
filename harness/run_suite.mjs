@@ -129,7 +129,9 @@ async function main() {
           userPrompt: prompt,
           systemPrompt: cfg.mode === 'chat' ? CHAT_SYSTEM : null,
           maxTokens: test.kind === 'stalemate_recognize' ? Math.max(cfg.max_tokens, 48) : cfg.max_tokens,
-          timeoutMs: 180000,
+          // 14K answers at 12 t/s ≈ 19 min: the timeout must never be what
+          // truncates a test (Walker's rule: a truncated test isn't useful)
+          timeoutMs: 1200000,
         });
       } catch (e) {
         results[test.id] = { id: test.id, category: test.category, kind: test.kind ?? 'find_move', verdict: 'server_error', score: 0.0, error: String(e).slice(0, 200) };
