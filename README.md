@@ -87,6 +87,8 @@ Low temps are flat-to-safe everywhere; degradation shows up at 0.3–0.7 dependi
 
 ## Results
 
+**Field guide:** [`docs/best-settings.pdf`](docs/best-settings.pdf) — a two-page LaTeX summary of every setting in this document (recipe, per-model table, launch/-request lines, evidence). Source: `docs/best-settings.tex`.
+
 Latest runs live in `results/` — `leaderboard.md` (suite quality + Elo), `suite-<model>.json` (per-test verdicts, tokens, tok/s), `arena.json` (games + Elo history), `adhoc-*.json` (one-off experiments). Every run appends a line to `metrics.jsonl`.
 
 ### First full run (2026-12-02, greedy temp 0)

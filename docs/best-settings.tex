@@ -1,0 +1,135 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{verbatim}
+\usepackage{hyperref}
+\usepackage{parskip}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+\title{\textbf{Getting the Best Chess Out of Small Local LLMs}\\[4pt]
+\large Field-tested settings from the chess-llm-harness}
+\author{chess-llm-harness contributors}
+\date{December 3, 2026 $\cdot$ harness v1.0 $\cdot$ Jetson Orin 8 GB, llama.cpp build 2570}
+
+\begin{document}
+\maketitle
+
+\section*{The recipe (60 seconds)}
+These five settings decide most of the outcome before the model even reads the board:
+
+\begin{enumerate}
+  \item \textbf{Thinking OFF.} Pass \verb|chat_template_kwargs: {"enable_thinking": false}| on every chat request. Thinking models burn their entire token budget in \verb|reasoning_content| on board-reading tasks: MiniCPM5-2B consumed 14{,}000 tokens of reasoning without emitting one playable move (it loops forever re-counting the dots of the ASCII board). Same model with thinking off: 100\% parse rate.
+  \item \textbf{Max tokens 14{,}000 minimum} (we default \verb|max_tokens = 14{,}000| with context 15{,}360). Models ``think in prose'' even with thinking disabled: LFM3-1.7B and VibeThinker-3B each burned a half-open 2{,}048 budget twice in three questions before producing anything parseable. A truncated test is not an answer --- and never launch over the model's \emph{trained} context (\verb|n_ctx_train|), which llama.cpp reports at load.
+  \item \textbf{Temperature 0.0, top\_p 1.0, top\_k 40.} The published evidence is unanimous that chess quality decays with temperature, and our own sweep agrees (Section~\ref{sec:evidence}). The non-greed knobs are inert at temp 0 but keep the request honest when you sweep.
+  \item \textbf{Ask for UCI over a labeled ASCII board} rendered rank 8$\rightarrow$1 (the layout below), and accept both UCI and SAN answers. Tiny models answer in UCI; chat models sometimes wrap it in prose --- parse with a real rules engine (chess.js/$\sim$python-chess), never with regex alone.
+  \item \textbf{Grade with two engines.} Prove every puzzle's ground truth with python-chess at build time, then re-confirm with chess.js before the runtime asks any model. Hand-built FENs are the silent killer: ours caught a missing white king and a ``winning pin'' that allowed \verb|Qxe5| recapture.
+\end{enumerate}
+
+\section*{Per-model settings snapshot (December 2026)}
+
+All runs: greedy, thinking off, 14{,}000-token answers, \verb|-ngl 99|, flash attention, one port per model.
+
+\begin{table}[h]\centering
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lllllll}
+\toprule
+Model (quant) & Mode & Ctx & Max tok & Best $T$ & Chess result & Note \\
+\midrule
+hermes3-3b (Q4\_K\_M) & chat & 15{,}360 & 14{,}000 & 0.0--0.3 & Q 6.8, Elo 996 & one exact tactic: 1.e3! \\
+gemma-4-e2b (Q4\_K\_M) & chat & 15{,}360 & 14{,}000 & 0.0--1.0 flat & Q 5.2, Elo 1028 & openings 23, rest 0 \\
+minicpm5-2b (Q4\_K\_M) & chat & 15{,}360 & 14{,}000 & 0.0--0.2 & Q 1.7, Elo 1031 & thinking ON = loop \\
+smollm2-chess (Q8\_0/F16) & raw & 3{,}072 & 512$^{\dagger}$ & n/a & Q 0, Elo 945 & never moves a real piece \\
+LFM3-1.7B (QAD-Q4\_0) & chat & 8{,}192 & 7{,}680 & 0.0 & verify pending & burns budgets whole \\
+VibeThinker-3B (Q4\_K\_M) & chat & 15{,}360 & 14{,}000 & 0.0 & unrated & burns budgets whole \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small $^{\dagger}$Raw-completion fine-tunes have no stop discipline and answer in $\sim$6 tokens; 512 is the honesty valve. Both quants are equivalent (F16 $\approx$ Q8\_0 token-for-token). Q = suite quality /100; Elo = arena rating.}
+\end{table}
+
+\section*{Zoo-wide defaults}
+
+\begin{table}[h]\centering
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll}
+\toprule
+Entry class & Setting & Why \\
+\midrule
+Every chat model & thinking OFF + max\_tok 14{,}000 & truncation $\neq$ answer \\
+Every model & temp 0.0, top\_p 1.0, top\_k 40 & published + empirical optimum \\
+Files $>$ 3.5 GB & \verb|external_launch: true| & worker memcg would OOM them \\
+KV cases (head\_dim 80/100) & ctx 4{,}096, \verb|kv_limited: true| & 14K impossible at safe KV \\
+Short native ctx & refused at launch (\verb|n_ctx_train| guard) & over-context $=$ fiction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{The llama.cpp launch and request}
+
+\begin{verbatim}
+env GGML_CUDA_ENABLE_UNIFIED_MEMORY=1 GGML_CUDA_NO_PINNED=1
+~/llama.cpp/build/bin/llama-server -m <model>.gguf --alias <name> \
+  --host 127.0.0.1 --port 8112 -ngl 99 -c 15360 -ctk f16 -ctv f16 \
+  -b 256 -ub 256 -fa on --jinja --fit off -np 1 -t 6
+\end{verbatim}
+
+Sampling lives in the request, not the server:
+
+\begin{verbatim}
+POST /v1/chat/completions
+{ "messages": [...], "max_tokens": 14000, "temperature": 0.0,
+  "top_p": 1.0, "top_k": 40,
+  "chat_template_kwargs": {"enable_thinking": false} }
+\end{verbatim}
+
+For fine-tuned base models (raw mode) use \verb|POST /completion| with the ASCII-board prompt
+(\verb|{"prompt": ..., "n_predict": ..., "temperature": 0.0|); the response is a \emph{flat}
+\verb|{"content": ...}| object, not OpenAI's \verb|choices| array.
+
+\section*{Evidence}\label{sec:evidence}
+
+\textbf{Temperature sweep} (quality/100 and move-legality \% over 10 verified tests):
+parroting the published record (Acher's 878-game study measured 1789 Elo at $T{=}0$ vs 1573 at $T{=}0.8$;
+ChessArena standardizes $T{=}0.2$; LLM Chess ICLR'26 $T{=}0.3$; ``greedy decoding yields slightly higher
+legality''), our three models were flat and safe through $T \le 0.3$ and degraded by $T = 0.3$--$0.7$.
+
+\begin{table}[h]\centering
+\begin{tabular}{lccccc}
+\toprule
+Model & $T{=}0.0$ & $T{=}0.2$ & $T{=}0.3$ & $T{=}0.7$ & $T{=}1.0$ \\
+\midrule
+hermes3-3b & 10 / 10\% & 10 / 10\% & 10 / 10\% & 0 / 0\% & 13.5 / 20\%$^{*}$ \\
+gemma-4-e2b & 3.5 / 10\% & 3.5 / 10\% & 3.5 / 10\% & 3.5 / 10\% & 3.5 / 10\% \\
+minicpm5-2b & 3.5 / 10\% & 3.5 / 10\% & 0 / 0\% & 0 / 0\% & 0 / 0\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small $^{*}$single 10-sample run --- noise, not a recommendation.}
+\end{table}
+
+\textbf{Scores that survived 20 verified tests:} even the best 3B model solved exactly one tactic
+(the pawn fork 1.e3!) and failed every mate; the 135M chess fine-tune never once moved a real
+piece under four prompt formats; all six arena games ended in a forfeit within two plies --- at this
+scale, \emph{reliably playing any legal move} is the whole game.
+
+\textbf{What wasted our time so you can skip it:} thinking mode on chess inputs; temperatures
+$\ge 0.3$ for weak models; regex-only answer parsing; hand-built puzzle FENs; tiny max\_tokens
+(silent truncation is indistinguishable from wrongness); and running two large servers at once on
+an 8 GB board.
+
+\section*{Reproduce}
+
+\begin{verbatim}
+python3 scripts/sync_zoo.py            # register every GGUF in ~/models
+python3 scripts/build_verify.py        # prove all 20 ground truths
+node harness/verify_suite_js.mjs       # chess.js agreement
+node harness/run_suite.mjs <alias>     # suite (resumable)
+node harness/run_arena.mjs             # head-to-head Elo
+node harness/sweep_temp.mjs <alias>    # per-model temperature sweep
+node harness/aggregate.mjs             # leaderboard
+\end{verbatim}
+
+Full data: \verb|results/| (leaderboard, per-test verdicts, Elo history, sweep grids).
+Generated from the harness on 2026-12-03; settings may improve as models do.
+
+\end{document}

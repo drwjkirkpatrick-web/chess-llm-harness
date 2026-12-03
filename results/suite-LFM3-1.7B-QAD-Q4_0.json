@@ -1,11 +1,16 @@
 {
   "alias": "LFM3-1.7B-QAD-Q4_0",
-  "ts": "2026-12-03T21:36:49.875Z",
+  "ts": "2026-12-03T21:49:01.696Z",
   "summary": {
     "alias": "LFM3-1.7B-QAD-Q4_0",
-    "ts": "2026-12-03T21:36:49.875Z",
+    "ts": "2026-12-03T21:49:01.696Z",
     "smoke": true,
-    "tests_done": 3,
+    "temp": 0,
+    "ctx": 15360,
+    "ctx_native": null,
+    "short_ctx_warning": false,
+    "token_budget": 14000,
+    "tests_done": 2,
     "tests_total": 20,
     "quality_score": 0,
     "answer_quality": 0,
@@ -18,8 +23,8 @@
       "opening_theory": null,
       "endgame_promotion": null
     },
-    "avg_tps": 43,
-    "avg_completion_tokens": 1923
+    "avg_tps": 46.4,
+    "avg_completion_tokens": 4084
   },
   "results": {
     "A1": {
@@ -31,26 +36,19 @@
       "answer_san": "a1",
       "verdict": "illegal_move",
       "score": 0,
-      "finish_reason": "length",
-      "tokens": 2048,
-      "tps": 42.838914803271486,
-      "elapsed_s": 47.8,
+      "finish_reason": "stop",
+      "tokens": 6494,
+      "tps": 45.75785119890644,
+      "elapsed_s": 141.9,
       "raw": "e7f5\n\nWait, let's parse the board correctly.\n\nGiven:\nRow 8 (top): a b c d e f g h = [., ., ., ., ., p, p, p] -> columns f,g,h have pawns? Actually row 2: \". . ."
     },
     "A2": {
       "id": "A2",
       "category": "mate_in_1",
       "kind": "find_move",
-      "truth_uci": "e5f7",
-      "answer_uci": "e7f5",
-      "answer_san": "d4",
-      "verdict": "illegal_move",
+      "verdict": "server_error",
       "score": 0,
-      "finish_reason": "length",
-      "tokens": 2048,
-      "tps": 42.73254600842966,
-      "elapsed_s": 47.9,
-      "raw": "e7f5\n\nWait, let's parse the board correctly.\n\nGiven:\nRow 8 (top): a b c d e f g h = empty? Actually row 8 is \" . . . . . . K . \" meaning column f has King on ra"
+      "error": "AbortError: This operation was aborted"
     },
     "A3": {
       "id": "A3",
@@ -63,8 +61,8 @@
       "score": 0,
       "finish_reason": "stop",
       "tokens": 1674,
-      "tps": 43.282655910642255,
-      "elapsed_s": 38.7,
+      "tps": 46.963108430354886,
+      "elapsed_s": 35.6,
       "raw": "e5\n\nWait, let's analyze the board:\n\nRow 8 (white's back rank): a1 is empty? Actually given:\n- Row 8: \"k . . . . . . .\" -> k at a8? The notation says row 1 is wh"
     }
   },
