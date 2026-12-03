@@ -51,6 +51,7 @@ Benchmark local llama.cpp LLMs on chess skill with chess.js as the rules engine:
 ## 7. Recent Session Log
 - 2026-12-02: Project created from chess-scholar's test repertoire; two-engine-verified 20-test suite; harness built.
 - 2026-12-02: First full 4-model benchmark complete (thinking-mode fix for MiniCPM5/Gemma; arena NaN bug fixed). Final: quality hermes3 6.8 / gemma 5.2 / minicpm5 1.7 / smollm2-chess 0; Elo minicpm5 1031, gemma 1028, hermes3 996, smollm2 945. Committed + GitHub setup.
+- 2026-12-03: F16 chess quant verified (near-identical to Q8_0, both 0/100 — fine-tune not quant); MiniCPM5 thinking-ON experiment: 14K tokens, still loops (results/adhoc-…14k-A1.json); README polished + MIT LICENSE; repo PUBLIC at drwjkirkpatrick-web/chess-llm-harness (remote main 538d80e).
 
 ## 8. References
 - Source project: ~/projects/chess-scholar (scripts/chess_eval.py = the seed eval pattern)
