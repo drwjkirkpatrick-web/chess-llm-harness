@@ -102,7 +102,13 @@ function gradeTest(test, answer, gameBefore, rawText) {
 async function main() {
   console.log(`[suite] starting server for ${alias} (${cfg.path})`);
   const handle = await startServer(cfg);
-  console.log(`[suite] server up: pid=${handle.pid} port=${handle.port} log=${handle.logPath}`);
+  const allowShort = process.argv.includes('--allow-short-ctx');
+  if (handle.nativeCtx && (handle.requestedCtx > handle.nativeCtx || (cfg.max_tokens ?? 0) + 512 > handle.nativeCtx)) {
+    const msg = `[suite] ${alias}: trained context is ${handle.nativeCtx} but the config needs ~${handle.requestedCtx} (14K answer budget + prompt). Over-context decoding degrades RoPE quality — a truncated or extrapolated test is not a valid one.\nOptions: pin this model's entry to its native ctx (results will carry a truncation warning) or re-run with --allow-short-ctx.`;
+    if (!allowShort) { console.error(msg); await stopServer(handle); process.exit(3); }
+    console.warn(`[suite] --allow-short-ctx: proceeding beyond trained ctx; results will carry short_ctx_warning`);
+  }
+  console.log(`[suite] server up: pid=${handle.pid} port=${handle.port} native_ctx=${handle.nativeCtx ?? '?'} log=${handle.logPath}`);
   try {
     const results = prior ?? {};
     const tests = suite.tests.filter((t) => fresh || !results[t.id]);
@@ -163,6 +169,9 @@ async function main() {
     const summary = {
       alias, ts: new Date().toISOString(), smoke,
       temp: tempOverride ?? cfg.temp ?? 0.0,
+      ctx: handle.requestedCtx, ctx_native: handle.nativeCtx ?? null,
+      short_ctx_warning: !!(handle.nativeCtx && handle.requestedCtx > handle.nativeCtx),
+      token_budget: cfg.max_tokens,
       tests_done: done.length, tests_total: suite.tests.length,
       quality_score: Math.round((total / suite.tests.length) * 1000) / 10, // 0-100 over ALL 20 tests
       answer_quality: parsed.length ? Math.round((done.filter(r => (r.score??0)>0).reduce((s,r)=>s+r.score,0) / suite.tests.length) * 1000) / 10 : 0,

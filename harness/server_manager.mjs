@@ -43,7 +43,16 @@ export async function startServer(modelCfg, { logFile = null } = {}) {
     try { process.kill(-proc.pid, 'SIGKILL'); } catch {}
     throw new Error(`server up failed for ${modelCfg.alias}: ${health.reason} (log: ${logPath})`);
   }
-  return { pid: proc.pid, port: modelCfg.port, logPath };
+  // native trained context: refusing over-context launches is what keeps
+  // "a truncated test isn't useful" from becoming "a hallucinated test".
+  let nativeCtx = null;
+  try {
+    const { readFile } = await import('node:fs/promises');
+    const log = await readFile(logPath, 'utf8');
+    const m = log.match(/n_ctx_train\s*=\s*(\d+)/);
+    if (m) nativeCtx = parseInt(m[1], 10);
+  } catch {}
+  return { pid: proc.pid, port: modelCfg.port, logPath, nativeCtx, requestedCtx: modelCfg.ctx ?? 0 };
 }
 
 export async function stopServer(handle) {

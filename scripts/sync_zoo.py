@@ -103,19 +103,33 @@ for rel_dir, fname in ggufs:
     # model turns out to lack a chat template, llm_client falls back to raw
     # (/completion) automatically, so mis-classification costs one extra probe.
     # STANDING RULES (Walker, 2026-12-03): thinking OFF on every entry,
-    # max_tokens 2048 everywhere "just in case".
+    # max_tokens 14000 MINIMUM ("a truncated test isn't useful") ->
+    # ctx 15360 to hold prompt + 14K, capped by the rebench-validated max.
+    # KNOWN KV-geometry stragglers (head_dim % 32 != 0) can't take big KV:
+    # they get ctx-limited entries and kv_limited=true (harness warns).
     mode = "raw" if stem.lower() in BASE_MODELS else "chat"
+    kv_hungry = any(s in stem.lower() for s in ("stablelm", "orca-mini"))
+    if kv_hungry:
+        ctx, kv = 4096, "f16"
+    else:
+        ctx = max(ctx, 15360)
+    # raw-completion models can't be told to stop; their answers are ~6 tokens
+    # (one UCI move), so 512 is the truncation valve required by their format —
+    # documented exception to the 14K floor, which would be meaningless here.
+    max_tokens = 512 if mode == "raw" else (min(14000, ctx - 512) if kv_hungry else 14000)
     entry = {
         "alias": alias,
         "path": "~" + str(full)[len(str(HOME)):],
         "size_hint": f"{size / 1e9:.2f} GB",
         "port": next_port, "ctx": ctx, "kv": kv, "batch": 256,
         "mode": mode, "temp": 0.0,
-        "max_tokens": max(2048, min(8192, ctx - 512)),  # full room: ramblers get the whole context
+        "max_tokens": max_tokens,
         "group": "zoo",
         "heavy": heavy,
         "comment": "zoo sync (rebench settings)" if rb else "zoo sync (defaults)",
     }
+    if kv_hungry:
+        entry["kv_limited"] = True
     if heavy:
         entry["external_launch"] = True
     if mode == "chat":
@@ -126,12 +140,21 @@ for rel_dir, fname in ggufs:
 
 for i, m in enumerate(curated["models"]):
     m.setdefault("port", 8111 + i if m.get("port") is None else m["port"])
-    # normalization pass over curated entries too: thinking off, large budget
+    # normalization: thinking off; 14K min budget when native ctx allows it
     if m.get("mode") == "chat":
         tkw = m.setdefault("chat_template_kwargs", {})
         tkw["enable_thinking"] = False
-    ctx = m.get("ctx", 4096)
-    m["max_tokens"] = max(m.get("max_tokens", 0), max(2048, min(8192, ctx - 512)))
+    if m.get("mode") == "raw":
+        # raw completion models: bounded valve + modest ctx; documented
+        # exception to the 14K floor (no EOS discipline to trust for 14K)
+        m["ctx"] = 3072
+        m["max_tokens"] = 512
+    elif m.get("kv_limited"):
+        m["ctx"] = min(m.get("ctx", 4096), 4096)
+        m["max_tokens"] = m["ctx"] - 512
+    else:
+        m["ctx"] = max(m.get("ctx", 0), 15360)
+        m["max_tokens"] = 14000
 out = dict(curated)
 out["models"] = list(entries.values())
 CFG_PATH.write_text(json.dumps(out, indent=2))
