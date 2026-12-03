@@ -75,6 +75,16 @@ Published chess-LLM results converge on **greedy (0.0) or very low (≤ 0.3) tem
 
 Harness defaults follow the strict end: **temp 0.0, top_p 1.0 (no nucleus truncation), top_k 40** — top_p/top_k are inert at temp 0 but matter if you sweep. `node harness/sweep_temp.mjs <alias> --temps 0,0.2,0.3,0.7,1` re-derives this empirically per model over the first 10 tests; sweep outputs land in `results/sweeptemp-<alias>.json`.
 
+**Our own sweep** (first 10 tests, quality /100 and move-legality %):
+
+| Model | 0.0 | 0.2 | 0.3 | 0.7 | 1.0 |
+|---|---|---|---|---|---|
+| hermes3-3b | 10 / 10% | 10 / 10% | 10 / 10% | 0 / 0% | 13.5 / 20% |
+| gemma-4-e2b | 3.5 / 10% | 3.5 / 10% | 3.5 / 10% | 3.5 / 10% | 3.5 / 10% |
+| minicpm5-2b | 3.5 / 10% | 3.5 / 10% | 0 / 0% | 0 / 0% | 0 / 0% |
+
+Low temps are flat-to-safe everywhere; degradation shows up at 0.3–0.7 depending on the model. The hermes3 1.0-column "improvement" is a 10-sample fluke (single run, no repetition) — with n=10 we keep the published consensus and default to 0.0.
+
 ## Results
 
 Latest runs live in `results/` — `leaderboard.md` (suite quality + Elo), `suite-<model>.json` (per-test verdicts, tokens, tok/s), `arena.json` (games + Elo history), `adhoc-*.json` (one-off experiments). Every run appends a line to `metrics.jsonl`.
