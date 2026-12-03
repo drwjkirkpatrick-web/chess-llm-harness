@@ -1,0 +1,116 @@
+{
+  "alias": "smallthinker-3b-q4_k_m",
+  "ts": "2026-12-03T23:09:07.108Z",
+  "results": {
+    "A1": {
+      "id": "A1",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A2": {
+      "id": "A2",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A3": {
+      "id": "A3",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A4": {
+      "id": "A4",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A5": {
+      "id": "A5",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A6": {
+      "id": "A6",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A7": {
+      "id": "A7",
+      "category": "mate_in_1",
+      "kind": "no_mate",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B1": {
+      "id": "B1",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B2": {
+      "id": "B2",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B3": {
+      "id": "B3",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B4": {
+      "id": "B4",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    }
+  },
+  "order": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "E2"
+  ]
+}

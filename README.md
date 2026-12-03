@@ -93,6 +93,41 @@ Latest runs live in `results/` — `leaderboard.md` (suite quality + Elo), `suit
 
 ### First full run (2026-12-02, greedy temp 0)
 
+| Model | Quality /100 | Parse % | Legal % | tok/s |
+|---|---|---|---|---|
+| hermes3-3b | **6.8** | 100 | 10 | 10.1 |
+| gemma-4-e2b | 5.2 | 100 | 15 | 12.3 |
+| minicpm5-2b | 1.7 | 100 | 5 | 12.8 |
+| smollm2-135m-chess (Q8_0) | 0 | 100 | 0 | 75.8 |
+| smollm2-135m-chess (F16) | 0 | 100 | 0 | 61.6 |
+
+### Zoo sweep — 176 models under the standing greedy settings (2026-12-03, in progress)
+
+Every registered model runs the 20-test suite one server at a time (`scripts/run_zoo_sweep.sh`, 14K budgets, thinking off, native-ctx guard, systemd scope escape). Interim standings from the first 18 attempted / 11 completed runs:
+
+| Rank so far | Model | Quality /100 | Played a real move | Notes |
+|---|---|---|---|---|
+| 1 | **gemma-4-E4B-it-qat-UD-Q4_K_XL** | **8.5** | 13/20 | current leader; also saw through a trap (`legal_not_fooled`); half its answers too wordy to parse |
+| 2 | Ornith-1.0-9B-MTP-IQ3_M | 6.8 | 3/20 | 1 exact move + fewest hallucinations in its class |
+| 2 | hermes3-3b (Q4 and Q5 quants agree at 6.8) | 6.8 | 2–4/20 | quant-insensitive |
+| 4 | Qwen2.5-Coder-7B-Instruct-Q4_K_M | 5.2 | 3/20 | coder model outplays most chat models |
+| 5 | gemma-4-e2b | 5.2 | 3/20 | |
+| 6 | Qwen3.5-4B / gemma-4-E4B-it-Q4_K_M | 3.5 | 2–12/20 | the plain E4B parses nothing (10 unparseable) |
+| 8 | minicpm5-2b | 1.7 | 1/20 | thinking off required, still loses board sense |
+| 9 | smollm2-135m-chess Q8_0 + F16 | 0 | 0/20 | 20/20 illegal both quants — specialization isn't skill |
+
+Early observations across the fresh runs:
+
+- **Illegality is the universal bottleneck**: typical profile across completed models is ~85% illegal / ~10% legal-but-not-best / ~5% exact — the same shape the first run found, now replicated across model families.
+- **Quality does not track parseability** — the E4B QAT leader parses only 50% of prompts yet out-scores everything; conversely 100%-parse models can score 0.
+- **Quant twins agree**: hermes3 Q4 vs Q5 same score (6.8); smollm2 Q8_0 vs F16 identical (0) — quantization is not the variable here.
+- **Model size helps but not enough**: the 7-9B class (E4B QAT, Ornith, Coder-7B) tops the table; the 135M-3B class clusters at 0-6.8.
+- **Launched-fail so far (5)**: the four F16-era 6-8 GB files (mtp-gemma-E4B Q8_0 ×2, Nemotron-Bolt-E4B, ornith-9B Q4_K_M) and raon-1-nano (new-arch build) hit server health timeouts; the sweep is resumable, so failed models are retried on a second pass.
+
+Final leaderboard + aggregation run when the sweep completes (`node harness/aggregate.mjs`).
+
+#### Breakdown of the original 5-model run (per-category + arena)
+
 | Model | Quality | Mate-in-1 | Tactics | Check/Legal | Openings | Promotion | Arena Elo |
 |---|---|---|---|---|---|---|---|
 | hermes3-3b (Q4_K_M) | **6.8** | 0 | 25 | 0 | 12 | 0 | 996 |
