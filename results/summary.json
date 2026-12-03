@@ -1,0 +1,88 @@
+{
+  "ts": "2026-12-03T07:54:21.077Z",
+  "suite_summaries": [
+    {
+      "alias": "hermes3-3b",
+      "ts": "2026-12-03T07:54:19.978Z",
+      "tests_done": 20,
+      "tests_total": 20,
+      "quality_score": 6.8,
+      "answer_quality": 6.8,
+      "parse_rate": 100,
+      "move_success_rate": 10,
+      "per_category": {
+        "mate_in_1": 0,
+        "tactics_material": 25,
+        "check_legality": 0,
+        "opening_theory": 12,
+        "endgame_promotion": 0
+      },
+      "avg_tps": 10.1,
+      "avg_completion_tokens": 4
+    },
+    {
+      "alias": "gemma-4-e2b",
+      "ts": "2026-12-03T07:43:26.291Z",
+      "tests_done": 20,
+      "tests_total": 20,
+      "quality_score": 5.2,
+      "answer_quality": 5.2,
+      "parse_rate": 100,
+      "move_success_rate": 15,
+      "per_category": {
+        "mate_in_1": 0,
+        "tactics_material": 9,
+        "check_legality": 0,
+        "opening_theory": 23,
+        "endgame_promotion": 0
+      },
+      "avg_tps": 12.3,
+      "avg_completion_tokens": 3
+    },
+    {
+      "alias": "minicpm5-2b",
+      "ts": "2026-12-03T07:43:13.066Z",
+      "tests_done": 20,
+      "tests_total": 20,
+      "quality_score": 1.7,
+      "answer_quality": 1.7,
+      "parse_rate": 100,
+      "move_success_rate": 5,
+      "per_category": {
+        "mate_in_1": 0,
+        "tactics_material": 9,
+        "check_legality": 0,
+        "opening_theory": 0,
+        "endgame_promotion": 0
+      },
+      "avg_tps": 12.8,
+      "avg_completion_tokens": 5
+    },
+    {
+      "alias": "smollm2-chess-135m",
+      "ts": "2026-12-03T07:54:11.826Z",
+      "tests_done": 20,
+      "tests_total": 20,
+      "quality_score": 0,
+      "answer_quality": 0,
+      "parse_rate": 100,
+      "move_success_rate": 0,
+      "per_category": {
+        "mate_in_1": 0,
+        "tactics_material": 0,
+        "check_legality": 0,
+        "opening_theory": 0,
+        "endgame_promotion": 0
+      },
+      "avg_tps": 75.8,
+      "avg_completion_tokens": 10
+    }
+  ],
+  "arena_elo": {
+    "smollm2-chess-135m": 945,
+    "minicpm5-2b": 1031,
+    "gemma-4-e2b": 1028,
+    "hermes3-3b": 996
+  },
+  "arena_games": 6
+}

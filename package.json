@@ -1,0 +1,19 @@
+{
+  "name": "chess-llm-harness",
+  "version": "1.0.0",
+  "description": "Benchmark local llama.cpp LLMs on chess with chess.js: 5 verified test categories, move-quality scoring, head-to-head Elo.",
+  "scripts": {
+    "verify:python": "python3 scripts/build_verify.py",
+    "verify:js": "node harness/verify_suite_js.mjs",
+    "suite": "node harness/run_suite.mjs",
+    "arena": "node harness/run_arena.mjs",
+    "report": "node harness/aggregate.mjs",
+    "bench": "bash run_benchmark.sh all"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  },
+  "type": "module"
+}

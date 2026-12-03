@@ -1,0 +1,62 @@
+{
+  "elo": {
+    "smollm2-chess-135m": 945,
+    "minicpm5-2b": 1031,
+    "gemma-4-e2b": 1028,
+    "hermes3-3b": 996
+  },
+  "games": [
+    {
+      "white": "minicpm5-2b",
+      "black": "smollm2-chess-135m",
+      "moves": [
+        "e4"
+      ],
+      "result": "1-0",
+      "reason": "smollm2-chess-135m forfeit (illegal: d8d1\nd7d) on ply 2",
+      "ts": "2026-12-03T07:53:13.993Z"
+    },
+    {
+      "white": "smollm2-chess-135m",
+      "black": "minicpm5-2b",
+      "moves": [],
+      "result": "0-1",
+      "reason": "smollm2-chess-135m forfeit (illegal: d8d1\nd1d) on ply 1",
+      "ts": "2026-12-03T07:53:20.211Z"
+    },
+    {
+      "white": "gemma-4-e2b",
+      "black": "smollm2-chess-135m",
+      "moves": [
+        "e4"
+      ],
+      "result": "1-0",
+      "reason": "smollm2-chess-135m forfeit (illegal: d8d1\nd7d) on ply 2",
+      "ts": "2026-12-03T07:53:34.701Z"
+    },
+    {
+      "white": "smollm2-chess-135m",
+      "black": "gemma-4-e2b",
+      "moves": [],
+      "result": "0-1",
+      "reason": "smollm2-chess-135m forfeit (illegal: d8d1\nd1d) on ply 1",
+      "ts": "2026-12-03T07:53:46.128Z"
+    },
+    {
+      "white": "hermes3-3b",
+      "black": "smollm2-chess-135m",
+      "moves": [],
+      "result": "0-1",
+      "reason": "hermes3-3b forfeit (unparsed: He2) on ply 1",
+      "ts": "2026-12-03T07:53:55.705Z"
+    },
+    {
+      "white": "smollm2-chess-135m",
+      "black": "hermes3-3b",
+      "moves": [],
+      "result": "0-1",
+      "reason": "smollm2-chess-135m forfeit (illegal: d8d1\nd1d) on ply 1",
+      "ts": "2026-12-03T07:54:04.007Z"
+    }
+  ]
+}

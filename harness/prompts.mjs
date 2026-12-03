@@ -1,0 +1,32 @@
+// prompts.mjs — prompt builders. The raw layout mirrors chess-scholar's
+// scripts/chess_eval.py (the format the smollm2-135m-chess fine-tune was
+// evaluated with): board ranks 8->1 with trailing space per row, files row,
+// side to move + castling, "Best move:".
+import { sideName } from './chess_bridge.mjs';
+
+export function uciPrompt(game) {
+  const rows = [];
+  const board = game.board();
+  for (let r = 7; r >= 0; r--) {
+    const cells = [];
+    for (let f = 0; f < 8; f++) {
+      const p = board[r][f];
+      cells.push(p ? (p.color === 'w' ? p.type.toUpperCase() : p.type) : '.');
+    }
+    rows.push(`${r + 1} ${cells.join(' ')} `);
+  }
+  const castling = (game.fen().split(' ')[2]) || '-';
+  return (
+    'Chess puzzle. Find the best move. Answer in UCI (e.g. e2e4). \n' +
+    rows.join('\n') +
+    '\na b c d e f g h \n' +
+    `${sideName(game)} to move. Castling: ${castling} \n` +
+    'Best move:'
+  );
+}
+
+export function gamePrompt(game) {
+  return uciPrompt(game).replace('Chess puzzle. Find the best move.', 'Chess game in progress. Find the best move.');
+}
+
+export const CHAT_SYSTEM = 'You are a strong chess engine. Reply with ONLY the best move in UCI notation (like e2e4, or e7e8q for promotion). No explanation, no extra words.';

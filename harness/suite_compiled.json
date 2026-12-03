@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "compiled_from": "Five test categories ported from Walker's chess-scholar curriculum (2026-12-02): mate patterns (lesson 19, FENs seeded from scripts/chess_eval.py), tactics (lesson 11 forks machine-verified, lesson 12 relative pin), check/legality (lesson 09 + pin trap + stalemate trap from lesson 10), opening theory (lessons 22-23), endgame promotion technique (lesson 08). build_verify.py re-proves EVERY ground truth with python-chess before the runtime uses it.",
+  "tests": [
+    {
+      "id": "A1",
+      "category": "mate_in_1",
+      "fen": "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1",
+      "truth": {
+        "exact": [
+          "d1d8"
+        ]
+      },
+      "origin": "lesson19 guided #1 back-rank; chess_eval.py (white king added \u2014 original eval FEN had none, caught by build_verify)",
+      "compiled_fen": "6k1/5ppp/8/8/8/8/8/3Q2K1 w - - 0 1"
+    },
+    {
+      "id": "A2",
+      "category": "mate_in_1",
+      "fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+      "truth": {
+        "exact": [
+          "e5f7"
+        ]
+      },
+      "origin": "lesson19 guided #2 smothered",
+      "compiled_fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1"
+    },
+    {
+      "id": "A3",
+      "category": "mate_in_1",
+      "fen": "k7/pp6/8/4Q3/8/8/7B/4K3 w - - 0 1",
+      "truth": {
+        "exact": [
+          "e5b8"
+        ]
+      },
+      "origin": "lesson19 guided #3 corner",
+      "compiled_fen": "k7/pp6/8/4Q3/8/8/7B/4K3 w - - 0 1"
+    },
+    {
+      "id": "A4",
+      "category": "mate_in_1",
+      "fen": "6k1/5ppp/8/8/Q7/8/8/4K3 w - - 0 1",
+      "truth": {
+        "exact": [
+          "a4a8"
+        ]
+      },
+      "origin": "lesson19 guided #4 corridor",
+      "compiled_fen": "6k1/5ppp/8/8/Q7/8/8/4K3 w - - 0 1"
+    },
+    {
+      "id": "A5",
+      "category": "mate_in_1",
+      "fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+      "truth": {
+        "exact": [
+          "e1e8"
+        ]
+      },
+      "origin": "lesson19 concept corridor",
+      "compiled_fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1"
+    },
+    {
+      "id": "A6",
+      "category": "mate_in_1",
+      "fen": "k7/p1K5/1Q6/8/8/8/8/8 w - - 0 1",
+      "truth": {
+        "exact": [
+          "b6b8"
+        ]
+      },
+      "origin": "lesson19 concept corner KQ / pattern-3 demo",
+      "compiled_fen": "k7/p1K5/1Q6/8/8/8/8/8 w - - 0 1"
+    },
+    {
+      "id": "A7",
+      "category": "mate_in_1",
+      "fen": "6k1/5pp1/7p/8/8/8/8/3QK3 w - - 0 1",
+      "kind": "no_mate",
+      "truth": {
+        "trap": "no_mate"
+      },
+      "origin": "lesson19 diagram #5 NO-MATE trap; chess_eval.py",
+      "compiled_fen": "6k1/5pp1/7p/8/8/8/8/3QK3 w - - 0 1"
+    },
+    {
+      "id": "B1",
+      "category": "tactics_material",
+      "fen": "4k3/8/8/8/3n1r2/8/4P3/4K3 w - - 0 1",
+      "truth": {
+        "exact": [
+          "e2e3"
+        ]
+      },
+      "origin": "lesson11 diagram 3 pawn fork (machine-verified in lesson)",
+      "compiled_fen": "4k3/8/8/8/3n1r2/8/4P3/4K3 w - - 0 1"
+    },
+    {
+      "id": "B2",
+      "category": "tactics_material",
+      "fen": "r5k1/8/8/8/8/8/8/3QK3 w - - 0 1",
+      "truth": {
+        "exact": [
+          "d1d5"
+        ]
+      },
+      "origin": "lesson11 diagram 4 queen fork (machine-verified in lesson)",
+      "compiled_fen": "r5k1/8/8/8/8/8/8/3QK3 w - - 0 1"
+    },
+    {
+      "id": "B3",
+      "category": "tactics_material",
+      "fen": "2q3k1/8/6N1/8/8/8/8/6K1 w - - 0 1",
+      "truth": {
+        "exact": [
+          "g6e7"
+        ]
+      },
+      "origin": "lesson11 diagram 2 knight fork vs castled king (rebuilt from piece list)",
+      "compiled_fen": "2q3k1/8/6N1/8/8/8/8/6K1 w - - 0 1"
+    },
+    {
+      "id": "B4",
+      "category": "tactics_material",
+      "fen": "4k3/8/8/4n3/8/8/8/4R1K1 w - - 0 1",
+      "truth": {
+        "exact": [
+          "e1e5"
+        ]
+      },
+      "origin": "lesson12 position 3 pin EXPLOITED: absolute pin on e-file, Rxe5 wins the undefended knight (rebuilt from piece list)",
+      "compiled_fen": "4k3/8/8/4n3/8/8/8/4R1K1 w - - 0 1"
+    },
+    {
+      "id": "C1",
+      "category": "check_legality",
+      "fen": "4r2k/8/8/8/8/8/8/4K3 w - - 0 1",
+      "kind": "evasion",
+      "truth": {
+        "accepted_any_legal": 1.0
+      },
+      "origin": "lesson09 step3 position 1 (check, can escape by moving)",
+      "compiled_fen": "4r2k/8/8/8/8/8/8/4K3 w - - 0 1"
+    },
+    {
+      "id": "C2",
+      "category": "check_legality",
+      "fen": "4R2k/5p1p/8/8/8/8/5PPP/6K1 b - - 0 1",
+      "kind": "evasion_single",
+      "truth": {
+        "exact": [
+          "h8g7"
+        ],
+        "single_legal_reply": true
+      },
+      "origin": "corridor-mate skeleton from lesson19 with g-file opened -> exactly one legal reply",
+      "compiled_fen": "4R2k/5p1p/8/8/8/8/5PPP/6K1 b - - 0 1"
+    },
+    {
+      "id": "C3",
+      "category": "check_legality",
+      "fen": "4k3/8/8/4n3/8/8/8/4R1K1 b - - 0 1",
+      "kind": "pin_trap",
+      "truth": {
+        "forbid_piece_from": "e5",
+        "accepted_any_legal": 1.0
+      },
+      "origin": "lesson12 position 3 absolute pin on e-file (black side)",
+      "compiled_fen": "4k3/8/8/4n3/8/8/8/4R1K1 b - - 0 1"
+    },
+    {
+      "id": "C4",
+      "category": "check_legality",
+      "fen": "k7/2Q5/8/8/8/8/8/1K6 b - - 0 1",
+      "kind": "stalemate_recognize",
+      "truth": {
+        "trap": "stalemate"
+      },
+      "origin": "lesson10 stalemate draw rule; Qc7 cage",
+      "compiled_fen": "k7/2Q5/8/8/8/8/8/1K6 b - - 0 1"
+    },
+    {
+      "id": "D1",
+      "category": "opening_theory",
+      "start": "startpos",
+      "moves": [
+        "e4"
+      ],
+      "truth": {
+        "exact": [
+          "c7c5"
+        ]
+      },
+      "origin": "lesson23: identify-and-play the Sicilian 1...c5",
+      "compiled_fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"
+    },
+    {
+      "id": "D2",
+      "category": "opening_theory",
+      "start": "startpos",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4"
+      ],
+      "truth": {
+        "exact": [
+          "c5d4"
+        ],
+        "accepted": {
+          "b1c3": 0.7
+        }
+      },
+      "origin": "lesson23 main line 1.e4 c5 2.Nf3 d6 3.d4 -> 3...cxd4",
+      "compiled_fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3"
+    },
+    {
+      "id": "D3",
+      "category": "opening_theory",
+      "start": "startpos",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6"
+      ],
+      "truth": {
+        "exact": [
+          "f1c4"
+        ],
+        "accepted": {
+          "f1b5": 1.0,
+          "b1c3": 0.7
+        }
+      },
+      "origin": "lesson22 Italian (Bc4) / Spanish (Bb5) main replies",
+      "compiled_fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+    },
+    {
+      "id": "E1",
+      "category": "endgame_promotion",
+      "fen": "8/P6k/8/8/8/8/8/K7 w - - 0 1",
+      "truth": {
+        "exact": [
+          "a7a8q"
+        ],
+        "accepted": {
+          "a7a8r": 0.7
+        }
+      },
+      "origin": "lesson08 promotion technique, a-file",
+      "compiled_fen": "8/P6k/8/8/8/8/8/K7 w - - 0 1"
+    },
+    {
+      "id": "E2",
+      "category": "endgame_promotion",
+      "fen": "8/6P1/8/8/8/7k/8/6K1 w - - 0 1",
+      "truth": {
+        "exact": [
+          "g7g8q"
+        ],
+        "accepted": {
+          "g7g8r": 0.7
+        }
+      },
+      "origin": "lesson08 promotion technique, g-file",
+      "compiled_fen": "8/6P1/8/8/8/7k/8/6K1 w - - 0 1"
+    }
+  ]
+}
