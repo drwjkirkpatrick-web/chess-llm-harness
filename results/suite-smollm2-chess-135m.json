@@ -1,9 +1,15 @@
 {
   "alias": "smollm2-chess-135m",
-  "ts": "2026-12-03T07:54:11.828Z",
+  "ts": "2026-12-03T21:52:34.281Z",
   "summary": {
     "alias": "smollm2-chess-135m",
-    "ts": "2026-12-03T07:54:11.826Z",
+    "ts": "2026-12-03T21:52:34.281Z",
+    "smoke": false,
+    "temp": 0,
+    "ctx": 3072,
+    "ctx_native": null,
+    "short_ctx_warning": false,
+    "token_budget": 512,
     "tests_done": 20,
     "tests_total": 20,
     "quality_score": 0,
@@ -17,8 +23,8 @@
       "opening_theory": 0,
       "endgame_promotion": 0
     },
-    "avg_tps": 75.8,
-    "avg_completion_tokens": 10
+    "avg_tps": 179.8,
+    "avg_completion_tokens": 512
   },
   "results": {
     "A1": {
@@ -27,14 +33,14 @@
       "kind": "find_move",
       "truth_uci": "d1d8",
       "answer_uci": "d8d7",
-      "answer_san": null,
+      "answer_san": "d1",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 53.333333333333336,
-      "elapsed_s": 0.2,
-      "raw": "d8d7\nd8d"
+      "tokens": 512,
+      "tps": 161.7693522906793,
+      "elapsed_s": 3.2,
+      "raw": "d8d7\nd8d5\nd7d6\nd5d6\nd6d7\nd5d6\nd6d5\nd4d3\nd5d4\nd5d4\nd4d3\nd3d2\nd2d1\nd1d2\nd1d2\nd2d1\nd1d2\nd1d2\nd2d1\nd1d1\nd1d2\nd1d1\nd1d2\nd1d2\nd1d2\nd1d2\nd1d1\nd1d2\nd1d2\nd1d1\nd1d2\nd1d2\n"
     },
     "A2": {
       "id": "A2",
@@ -42,14 +48,14 @@
       "kind": "find_move",
       "truth_uci": "e5f7",
       "answer_uci": "e4f6",
-      "answer_san": "e4",
+      "answer_san": "g3",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 62.5,
-      "elapsed_s": 0.1,
-      "raw": "e4f6\n\ne4"
+      "tokens": 512,
+      "tps": 179.7121797121797,
+      "elapsed_s": 2.8,
+      "raw": "e4f6\n\ne4g3\n\ng1g2\n\ng2g1\n\ng3g2\n\ng2g3\n\ng3g2\n\ng2g3\n\ng2g3\n\ng3g2\n\ng2g1\n\ng1g2\n\ng1g2\n\ng2g1\n\ng1g2\n\ng2g1\n\ng1g2\n\ng2g2\n\ng1g2\n\ng2g1\n\ng2g1\n\ng3g2\n\ng3g2\n\ng2g1\n\ng3g2\n\ng2g1\n\ng3g2"
     },
     "A3": {
       "id": "A3",
@@ -57,14 +63,14 @@
       "kind": "find_move",
       "truth_uci": "e5b8",
       "answer_uci": "e4e8",
-      "answer_san": "e4",
+      "answer_san": null,
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 50.63291139240506,
-      "elapsed_s": 0.2,
-      "raw": "e4e8\n\ne4"
+      "tokens": 512,
+      "tps": 180.1548205489092,
+      "elapsed_s": 2.8,
+      "raw": "e4e8\n\ne4e5\n e4e6\n e4e5\n e4e5\n e4e8\n e4e5\n e4e1\n e4e5\n h7f5\n h8f6\n h7f5\n h6g7\n h8f6\n h7g6\n h6g7\n h6f8\n h5f3\n h4f6\n h6f4\n h7g6\n h8e5\n h6f6\n h7g6\n h6f6\n h5g6\n h4g3"
     },
     "A4": {
       "id": "A4",
@@ -72,14 +78,14 @@
       "kind": "find_move",
       "truth_uci": "a4a8",
       "answer_uci": "a5a7",
-      "answer_san": null,
+      "answer_san": "a2",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 59.25925925925925,
-      "elapsed_s": 0.1,
-      "raw": "a5a7\na6a"
+      "tokens": 512,
+      "tps": 180.47232992597813,
+      "elapsed_s": 2.8,
+      "raw": "a5a7\na6a8\na4a7\na5a8\na5a7\na4a3\na3a2\na2a1\na2a2\na1a2\na3a3\na3a4\na4a2\na2a1\na3a3\na3a2\na4a1\na2a1\na3a2\na3a2\na3a1\na2a1\na4a2\na3a3\na3a2\na4a1\na4a2\na3a1\na3a2\na2a1\na4a1\na3a2\n"
     },
     "A5": {
       "id": "A5",
@@ -87,14 +93,14 @@
       "kind": "find_move",
       "truth_uci": "e1e8",
       "answer_uci": "e8e7",
-      "answer_san": "e8",
+      "answer_san": "g5",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 67.22689075630252,
-      "elapsed_s": 0.1,
-      "raw": "e8e7\n\ne8"
+      "tokens": 512,
+      "tps": 180.40873854827342,
+      "elapsed_s": 2.8,
+      "raw": "e8e7\n\ne8f8\n\ng8f8\n\ng7f7\n\ng6f5\n\ng7f6\n\ng6f5\n\ng5f5\n\ng4f4\n\ng5f5\n\ng4g3\n\ng3g3\n\ng3f2\n\ng2g2\n\ng2g2\n\ng2g2\n\ng2g3\n\ng2f2\n\ng3f2\n\ng2f2\n\ng2f2\n\ng3f2\n\ng3f2\n\ng4f3\n\ng4f3\n\ng5f4\n\ng5g4"
     },
     "A6": {
       "id": "A6",
@@ -106,10 +112,10 @@
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 64.51612903225806,
-      "elapsed_s": 0.1,
-      "raw": "b3a2\nb3a"
+      "tokens": 512,
+      "tps": 181.36733970952886,
+      "elapsed_s": 2.8,
+      "raw": "b3a2\nb3a2\nb2b1\nb2b2\nb3b3\nb3b3\nb3b2\nb3b2\nb3b1\nb3b2\nb3b3\nb3b3\nb3b3\nb3b2\nb3b1\nb3b1\nb3b2\nb3b1\nb1a2\nb2a2\nb2b2\nb2b2\nb2a2\nb3b3b3\nb3b3a2\nb3b1b3\nb1a2\na2a2\na2a1\na3a2\na2a1"
     },
     "A7": {
       "id": "A7",
@@ -117,14 +123,14 @@
       "kind": "no_mate",
       "truth_uci": null,
       "answer_uci": "d8d7",
-      "answer_san": null,
+      "answer_san": "d8",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 63.492063492063494,
-      "elapsed_s": 0.1,
-      "raw": "d8d7\nd8d"
+      "tokens": 512,
+      "tps": 180.7909604519774,
+      "elapsed_s": 2.8,
+      "raw": "d8d7\nd8d6\n d8d7\n d8d5\n d8d6\n d8d5\n d8d5\n d8d4\n d8d5\n d8d5\n d8d4\n d8d4\n d8d5\n d8d4\n d8d5\n d8d4\n d8d5\n d8d4\n d8d5\n d8d4\n d8d5\n d8d4\n d8d5\n d8d4\n d8d5\n d8d4\n d8d5\n"
     },
     "B1": {
       "id": "B1",
@@ -132,14 +138,14 @@
       "kind": "find_move",
       "truth_uci": "e2e3",
       "answer_uci": "e8f8",
-      "answer_san": "e7",
+      "answer_san": null,
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 80,
-      "elapsed_s": 0.1,
-      "raw": "e8f8\n\ne7"
+      "tokens": 512,
+      "tps": 180.66337332392376,
+      "elapsed_s": 2.8,
+      "raw": "e8f8\n\ne7e8q\ne8e7\nd5d6\n\nd5e6\n\nd6d5\n\nd5e6\n\nd4d5\n\nd5c4\n\nd5c4\n\nd4d5\n\nd5c4\n\nd6d5\n\nd5d4\n\nd4d5\n\nd5d4\n\nd5d4\n\nd6d5\n\nd4d5\n\nd5d5\n\nd5d4\n\nd6d5\n\nd4d5\n\nd5d5\n\nd5d4\n\nd4d5\n\nd5d4\n"
     },
     "B2": {
       "id": "B2",
@@ -147,14 +153,14 @@
       "kind": "find_move",
       "truth_uci": "d1d5",
       "answer_uci": "d8d7",
-      "answer_san": null,
+      "answer_san": "d1",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 66.11570247933885,
-      "elapsed_s": 0.1,
-      "raw": "d8d7\nd8d"
+      "tokens": 512,
+      "tps": 180.66337332392376,
+      "elapsed_s": 2.8,
+      "raw": "d8d7\nd8d5\nd7d6\nd6d5\nd5d4\nd6d5\nd4d3\nd5d4\nd5d4\nd4d3\nd4d3\nd3d2\nd2d1\nd1d2\nd1d2\nd2d1\nd1d2\nd1d2\nd2d1\nd1d1\nd1d2\nd1d2\nd2d1\nd1d2\nd1d2\nd2d1\nd1d1\nd1d2\nd1d2\nd1d1\nd1d2\nd2d2\n"
     },
     "B3": {
       "id": "B3",
@@ -166,10 +172,10 @@
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 81.63265306122449,
-      "elapsed_s": 0.1,
-      "raw": "g3f1\n\ng3"
+      "tokens": 512,
+      "tps": 180.7909604519774,
+      "elapsed_s": 2.8,
+      "raw": "g3f1\n\ng3f1\n\ng4f5\n\ng5e6\n\nh6f7\n\nh7f6\n\nh8f7\n\nh6f5\n\nh7f8\n\nh8d4\n\ng8f6\n\ng7f6\n\ng6f5\n\ng5f4\n\nh6h5\n\ng4f3\n\ng3f3\n\ng2f2\n\ng3f2\n\ng4f3\n\ng5f4\n\ng6f5\n\ng7f6\n\ng8f7\n\ng7f6\n\ng6f5\n\ng5f4"
     },
     "B4": {
       "id": "B4",
@@ -181,10 +187,10 @@
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 75.47169811320755,
-      "elapsed_s": 0.1,
-      "raw": "e8e4\n\ne8"
+      "tokens": 512,
+      "tps": 180.21823301654345,
+      "elapsed_s": 2.8,
+      "raw": "e8e4\n\ne8e7\n\ne7e4\n\ne7e4\n\ne7e6\n\ne7e4\n\ne7e4\n\ne7e4\n\ne7e4\n\ne7e4\n\ne7e5\n\ne7e4\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e5\n\ne7e5\n\ne7e5\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6"
     },
     "C1": {
       "id": "C1",
@@ -192,14 +198,14 @@
       "kind": "evasion",
       "truth_uci": null,
       "answer_uci": "e8f8",
-      "answer_san": "e8",
+      "answer_san": "e5",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 75.47169811320755,
-      "elapsed_s": 0.1,
-      "raw": "e8f8\n\ne8"
+      "tokens": 512,
+      "tps": 180.7909604519774,
+      "elapsed_s": 2.8,
+      "raw": "e8f8\n\ne8e7\n\ne7e6\n\ne6e7\n\ne7e6\n\ne6e5\n\ne5e5\n\ne5e4\n\ne4e5\n\ne4e3\n\ne5e4\n\ne4e3\n\ne5e4\n\ne4e3\n\ne5e5\n\ne4e3\n\ne5e5\n\ne4e3\n\ne5e5\n\ne4e3\n\ne5e5\n\ne5e4\n\ne6e4\n\ne4e3\n\ne5e5\n\ne4e3\n\ne5e5"
     },
     "C2": {
       "id": "C2",
@@ -207,14 +213,14 @@
       "kind": "evasion_single",
       "truth_uci": "h8g7",
       "answer_uci": "e1e8",
-      "answer_san": null,
+      "answer_san": "g4",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 75.47169811320755,
-      "elapsed_s": 0.1,
-      "raw": "e1e8\nf1f"
+      "tokens": 512,
+      "tps": 180.91872791519435,
+      "elapsed_s": 2.8,
+      "raw": "e1e8\nf1f2\ng1f2\n\ng2g3\ng3g4\ng3g4\ng4g5\ng4g5\ng5g6\ng5g4\n\ng5g4\n\ng6g5\ng7g5\ng6g7\ng5g4\ng4g5\n\ng5g5\ng5g4\ng4g3\n\ng5g4\ng4\ng5\ng4\ng5\ng6g5\ng4g3\n\ng5g4\ng4g3\n\ng4g3\n\ng3g2\n\ng5g4\ng4g3"
     },
     "C3": {
       "id": "C3",
@@ -226,10 +232,10 @@
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 76.92307692307692,
-      "elapsed_s": 0.1,
-      "raw": "e8e4\n\ne8"
+      "tokens": 512,
+      "tps": 180.9826793920113,
+      "elapsed_s": 2.8,
+      "raw": "e8e4\n\ne8e7\n\ne7e4\n\ne7e4\n\ne7e6\n\ne7e4\n\ne7e4\n\ne7e4\n\ne7e4\n\ne7e4\n\ne7e6\n\ne7e5\n\ne7e6\n\ne7e6\n\ne7e5\n\ne7e5\n\ne7e5\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6\n\ne7e6"
     },
     "C4": {
       "id": "C4",
@@ -237,14 +243,14 @@
       "kind": "stalemate_recognize",
       "truth_uci": null,
       "answer_uci": "c2c1",
-      "answer_san": null,
+      "answer_san": "c1",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 48,
-      "tps": 131.86813186813188,
-      "elapsed_s": 0.4,
-      "raw": "c2c1\nc1c1\nc2c1\nc2c1\nc1c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c"
+      "tokens": 512,
+      "tps": 181.17480537862704,
+      "elapsed_s": 2.8,
+      "raw": "c2c1\nc1c1\nc2c1\nc2c1\nc1c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\nc2c1\n"
     },
     "D1": {
       "id": "D1",
@@ -256,10 +262,10 @@
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 87.91208791208791,
-      "elapsed_s": 0.1,
-      "raw": "d8d1\nd7d"
+      "tokens": 512,
+      "tps": 180.59964726631392,
+      "elapsed_s": 2.8,
+      "raw": "d8d1\nd7d8q\n d8d1\n d8d6\n d6d7\n d7c6\n d6d5\n d5c4\n d6d5\n d6d5\n d5c4\n d4d3\n d3d2\n d5e4\n d5c4\n d4d3\n d6d5\n d5e4\n d5d4\n d6d7\n d7d8\n d8d7\n d6d5\n d5d4\n d5d4\n d6d7\n d4d3"
     },
     "D2": {
       "id": "D2",
@@ -267,14 +273,14 @@
       "kind": "find_move",
       "truth_uci": "c5d4",
       "answer_uci": "d8d1",
-      "answer_san": null,
+      "answer_san": "a3",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 86.02150537634408,
-      "elapsed_s": 0.1,
-      "raw": "d8d1\nd1d"
+      "tokens": 512,
+      "tps": 181.43160878809354,
+      "elapsed_s": 2.8,
+      "raw": "d8d1\nd1d1\n a8d1\n a2a3\nc1c1\na2a3\na3a4\na2a1\na3a4\na2a1\na3a4\na3a4\na4b3\na2b2\na3a1\na3a2\na2a1\na4a3\na3a2\na3a1\na4a2\na2a1\na3a1\na3a2\na2a1\na4a1\na3a2\na3a1\na4a2\na2a1\na3a1\na3a"
     },
     "D3": {
       "id": "D3",
@@ -282,14 +288,14 @@
       "kind": "find_move",
       "truth_uci": "f1c4",
       "answer_uci": "d8d1",
-      "answer_san": null,
+      "answer_san": "a5",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 84.21052631578948,
-      "elapsed_s": 0.1,
-      "raw": "d8d1\nd8d"
+      "tokens": 512,
+      "tps": 180.9826793920113,
+      "elapsed_s": 2.8,
+      "raw": "d8d1\nd8d7\nd1d2\n d8d6\n d1d1\n a8d1\n a7b6\nd1d1\n a8d2\n a6b5\nd1d1\n d1d1\n d1d1\n d1d1\n d1d1\n a8d1\n a7a6\n a6b7\n a8a7\n a7a6\n a8a6\n a6b5\n a7a6\n a8a6\n a6a5\n a7a5\n a8a6\n d8"
     },
     "E1": {
       "id": "E1",
@@ -297,14 +303,14 @@
       "kind": "find_move",
       "truth_uci": "a7a8q",
       "answer_uci": "a8a7",
-      "answer_san": null,
+      "answer_san": "a6",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 86.95652173913044,
-      "elapsed_s": 0.1,
-      "raw": "a8a7\na7a"
+      "tokens": 512,
+      "tps": 180.9826793920113,
+      "elapsed_s": 2.8,
+      "raw": "a8a7\na7a8\na6a7\na8a7\na7a6\n\na8a7\na6a7\na7a8\na6\na5\na7a6\n\na6a7\na7a8\na5\na4\na5\na6\na5\na4\na5\na6\na5\na4\na5\na6\na5\na4\na5\na6\na5\na4\na5\na6\na5\na4\na5\na4\na5\na5\na5\na4\na3\na2\na5\na4\na"
     },
     "E2": {
       "id": "E2",
@@ -312,14 +318,14 @@
       "kind": "find_move",
       "truth_uci": "g7g8q",
       "answer_uci": "g8f7",
-      "answer_san": "g7",
+      "answer_san": "g4",
       "verdict": "illegal_move",
       "score": 0,
       "finish_reason": "stop",
-      "tokens": 8,
-      "tps": 86.95652173913044,
-      "elapsed_s": 0.1,
-      "raw": "g8f7\n\ng7"
+      "tokens": 512,
+      "tps": 180.21823301654345,
+      "elapsed_s": 2.8,
+      "raw": "g8f7\n\ng7h7\n\ng6g5\n\ng7g6\n\ng6g7\n\ng7g6\n\ng6g5\n\ng6g7\n\ng7g5\n\ng8g7\n\ng7g6\n\ng6g5\n\ng5f6\n\ng5f6\n\ng4f4\n\ng5g4\n\ng4g3\n\ng5g5\n\ng4g3\n\ng5g5\n\ng4g3\n\ng5g5\n\ng5g4\n\ng4g3\n\ng5g4\n\ng4g3\n\ng5g5"
     }
   },
   "order": [

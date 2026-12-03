@@ -51,6 +51,7 @@ Benchmark local llama.cpp LLMs on chess skill with chess.js as the rules engine:
 ## 7. Recent Session Log
 - 2026-12-02: Project created from chess-scholar's test repertoire; two-engine-verified 20-test suite; harness built.
 - 2026-12-02: First full 4-model benchmark complete (thinking-mode fix for MiniCPM5/Gemma; arena NaN bug fixed). Final: quality hermes3 6.8 / gemma 5.2 / minicpm5 1.7 / smollm2-chess 0; Elo minicpm5 1031, gemma 1028, hermes3 996, smollm2 945. Committed + GitHub setup.
+- 2026-12-03: Full-zoo suite sweep launched (scripts/run_zoo_sweep.sh, resumable: skip-if-results, per-model 5400s cap, systemd-run scope escape, --fresh --allow-heavy; old-era suites archived in results/pre-14k/). Sanity-verified on smollm2-chess-135m (20 tests, 512 valve, 179.8 t/s, parse 100%).
 - 2026-12-03: Zoo-wide sync (176 models registered: curated 5 + zoo 171; thinking off + context-filling max_tokens 2048-8192; heavy models gated behind --allow-heavy; chat->raw fallback in client). Temperature research incorporated (Acher/ChessArena/LLM-Chess/ICLR26: greedy-0.3 optimum; defaults temp 0.0/top_p 1.0/top_k 40; sweep_temp.mjs + our 3-model sweep in results/sweeptemp-*).)
 - 2026-12-03: F16 chess quant verified (near-identical to Q8_0, both 0/100 — fine-tune not quant); MiniCPM5 thinking-ON experiment: 14K tokens, still loops (results/adhoc-…14k-A1.json); README polished + MIT LICENSE; repo PUBLIC at drwjkirkpatrick-web/chess-llm-harness (remote main 538d80e).
 
