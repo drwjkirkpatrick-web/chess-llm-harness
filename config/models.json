@@ -60,6 +60,19 @@
       "temp": 0,
       "max_tokens": 96,
       "comment": "Hermes-3 3B instruct (our namesake). Q5 needs 24K q4_0 on this box; Q4_K_M fits 4K f16 easily."
+    },
+    {
+      "alias": "smollm2-chess-135m-f16",
+      "path": "~/models/smollm2-135m-chess-F16.gguf",
+      "size_hint": "0.27 GB",
+      "port": 8115,
+      "ctx": 2048,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "raw",
+      "temp": 0,
+      "max_tokens": 8,
+      "comment": "F16 quant twin of the tested Q8_0 chess fine-tune — quant-sensitivity check."
     }
   ],
   "arena": {
