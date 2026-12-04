@@ -14,7 +14,7 @@ import argparse, io, json, random, subprocess, sys
 from pathlib import Path
 import chess, chess.pgn
 
-BASE_URL = "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst"
+BASE_URL = "https://database.lichess.org/standard/lichess_db_standard_rated_2016-01.pgn.zst"
 
 
 def format_board(fen: str) -> str:
@@ -65,12 +65,12 @@ def main():
     ap.add_argument("--max-pairs", type=int, default=100000)
     ap.add_argument("--val-frac", type=float, default=0.02)
     ap.add_argument("--max-bytes", type=int, default=0, help="cap curl Range for smoke runs")
-    ap.add_argument("--elo", type=int, default=2100)
-    ap.add_argument("--min-tc-seconds", type=int, default=120)
-    ap.add_argument("--max-per-game", type=int, default=6)
-    ap.add_argument("--start-ply", type=int, default=8)
+    ap.add_argument("--elo", type=int, default=2000)
+    ap.add_argument("--min-tc-seconds", type=int, default=60)
+    ap.add_argument("--max-per-game", type=int, default=8)
+    ap.add_argument("--start-ply", type=int, default=6)
     ap.add_argument("--end-ply", type=int, default=48)
-    ap.add_argument("--step-ply", type=int, default=3)
+    ap.add_argument("--step-ply", type=int, default=2)
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--fov", action="store_true", help="duplicate samples with flipped colors")
     args = ap.parse_args()
@@ -80,10 +80,23 @@ def main():
 
     stream, curl_proc, zst_proc = open_pgn_zst(args.url, args.max_bytes)
     games_seen = 0
-    pairs = []
+    n_train = n_val = 0
     mix = {"menu_choice": 0.55, "free_uci": 0.32, "list_legal": 0.13}
+    train_f = open(out / "train.jsonl", "w")
+    val_f = open(out / "val.jsonl", "w")
+    # hash-based streaming split: a long build is crash-safe without an end shuffle
+    # (Trainer shuffles per epoch anyway)
+
+    def emit(rec):
+        nonlocal n_train, n_val
+        tgt, n = (val_f, "val") if (hash(rec["fen"]) % 1000) < int(args.val_frac * 1000) else (train_f, "train")
+        tgt.write(json.dumps(rec, ensure_ascii=True) + "\n")
+        if n == "val":
+            n_val += 1
+        else:
+            n_train += 1
     try:
-        while len(pairs) < args.max_pairs:
+        while n_train < args.max_pairs:
             try:
                 game = chess.pgn.read_game(stream)
             except Exception:
@@ -92,7 +105,7 @@ def main():
                 break
             games_seen += 1
             if games_seen % 2000 == 0:
-                print(f"  games={games_seen} pairs={len(pairs)}", flush=True)
+                print(f"  games={games_seen} train={n_train} val={n_val}", flush=True)
             # teacher quality gates
             try:
                 if int(game.headers.get("WhiteElo", 0)) < args.elo or int(game.headers.get("BlackElo", 0)) < args.elo:
@@ -133,31 +146,21 @@ def main():
                         .replace("Best move:", "Legal moves:")
                     )
                     completion = " " + ", ".join(legal)
-                pairs.append({
+                emit({
                     "prompt": prompt,
                     "completion": completion,
                     "task": task,
                     "fen": fen,
-                    "meta": {"url": args.url, "elo": args.elo},
+                    "meta": {"elo": args.elo, "url": args.url},
                 })
     finally:
         for p in (zst_proc, curl_proc):
             if p:
                 p.kill()
+        train_f.close()
+        val_f.close()
 
-    # promote hard targets: keep the mix, then split train/val
-    rng.shuffle(pairs)
-    n_val = max(1, int(len(pairs) * args.val_frac))
-    for name, part in (("train", pairs[n_val:]), ("val", pairs[:n_val])):
-        path = out / f"{name}.jsonl"
-        with open(path, "w") as f:
-            for rec in part:
-                f.write(json.dumps(rec, ensure_ascii=True) + "\n")
-        print(f"wrote {path}: {len(part)} pairs")
-    counts = {}
-    for p in pairs:
-        counts[p["task"]] = counts.get(p["task"], 0) + 1
-    print(f"games={games_seen} | task mix: {counts}")
+    print(f"games={games_seen} | train={n_train} val={n_val}")
 
 
 if __name__ == "__main__":
