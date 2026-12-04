@@ -22,15 +22,18 @@ export function inCheck(game) { try { return game.inCheck(); } catch { return fa
 
 // ASCII board with file/rank labels (same layout the LLM sees; matches
 // chess-scholar eval renders: ranks 8->1, dots for empties).
+// chess.js board()[0] is rank 8 — label rows by their TRUE rank.
 export function boardAscii(game) {
   const rows = [];
-  for (let r = 7; r >= 0; r--) {
+  const board = game.board();
+  for (let i = 0; i < 8; i++) {
+    const rank = 8 - i;
     const cells = [];
     for (let f = 0; f < 8; f++) {
-      const p = game.board()[r][f];
+      const p = board[i][f];
       cells.push(p ? (p.color === 'w' ? p.type.toUpperCase() : p.type) : '.');
     }
-    rows.push(`${r + 1} ${cells.join(' ')}`);
+    rows.push(`${rank} ${cells.join(' ')}`);
   }
   rows.push('  a b c d e f g h');
   return rows.join('\n');

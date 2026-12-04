@@ -7,13 +7,15 @@ import { sideName } from './chess_bridge.mjs';
 export function uciPrompt(game) {
   const rows = [];
   const board = game.board();
-  for (let r = 7; r >= 0; r--) {
+  // chess.js board() is top-down: index 0 = rank 8. Label rows by TRUE rank.
+  for (let i = 0; i < 8; i++) {
+    const rank = 8 - i;
     const cells = [];
     for (let f = 0; f < 8; f++) {
-      const p = board[r][f];
+      const p = board[i][f];
       cells.push(p ? (p.color === 'w' ? p.type.toUpperCase() : p.type) : '.');
     }
-    rows.push(`${r + 1} ${cells.join(' ')} `);
+    rows.push(`${rank} ${cells.join(' ')} `);
   }
   const castling = (game.fen().split(' ')[2]) || '-';
   return (
