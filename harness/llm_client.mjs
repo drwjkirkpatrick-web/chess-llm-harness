@@ -5,7 +5,7 @@
 
 const HEALTH_TIMEOUT_MS = 5000;
 
-export async function askModel(cfg, { userPrompt, systemPrompt = null, maxTokens = null, timeoutMs = 120000 }) {
+export async function askModel(cfg, { userPrompt, systemPrompt = null, maxTokens = null, timeoutMs = 120000, grammar = null }) {
   const max_tokens = maxTokens ?? cfg.max_tokens ?? 64;
   const started = Date.now();
   const body = {
@@ -17,6 +17,13 @@ export async function askModel(cfg, { userPrompt, systemPrompt = null, maxTokens
     max_tokens,
     cache_prompt: false,
   };
+  // Grammar masking (condition: --grammar): llama-server accepts a top-level
+  // GBNF "grammar" on /completion, and both "grammar" and response_format
+  // json_schema on /v1/chat/completions. We send BOTH on chat so any server
+  // build picks up at least one.
+  if (grammar) {
+    body.grammar = grammar;
+  }
   let url;
   if (cfg.mode === 'raw') {
     url = `http://127.0.0.1:${cfg.port}/completion`;
@@ -41,7 +48,7 @@ export async function askModel(cfg, { userPrompt, systemPrompt = null, maxTokens
     // /completion with the same content once, and remember it on the config.
     if (cfg.mode === 'chat' && !cfg._raw_fallback) {
       cfg._raw_fallback = true;
-      const retry = await askModel({ ...cfg, mode: 'raw' }, { userPrompt: systemPrompt ? `${systemPrompt}\n\n${userPrompt}` : userPrompt, maxTokens, timeoutMs });
+      const retry = await askModel({ ...cfg, mode: 'raw' }, { userPrompt: systemPrompt ? `${systemPrompt}\n\n${userPrompt}` : userPrompt, maxTokens, timeoutMs, grammar });
       retry.fallback_raw = true;
       return retry;
     }

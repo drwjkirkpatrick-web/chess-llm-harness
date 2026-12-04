@@ -101,6 +101,29 @@ Latest runs live in `results/` — `leaderboard.md` (suite quality + Elo), `suit
 | smollm2-135m-chess (Q8_0) | 0 | 100 | 0 | 75.8 |
 | smollm2-135m-chess (F16) | 0 | 100 | 0 | 61.6 |
 
+### Legality conditions: menus and grammar masking (added 2026-12-03)
+
+Free-generation legality (~85% illegal) is the wall. Two inference-time conditions attack it with zero training — run them with the suite and compare against the free baseline:
+
+```bash
+node harness/run_suite.mjs <alias> --legal-menu   # prompt lists every legal move; model chooses one
+node harness/run_suite.mjs <alias> --grammar      # llama-server grammar-masks output to legal moves only
+node harness/probe_condition.mjs <alias>          # verify enforcement before a long run (decoy-grammar test)
+```
+
+- `--grammar` builds a per-position GBNF alternation from chess.js and passes it as top-level `grammar` on `/v1/chat/completions` (verified enforced on build 2570). Illegal answers become impossible; results carry `grammar_enforced: true/false` per test. (The stalemate trap has zero legal moves — no grammar can exist — so the model must simply *say* stalemate; moving there is scored as a mistake, which is why grammar-mode legality reads 95% rather than 100% and that reading is honest.)
+- `--legal-menu` enumerates legal moves in the prompt; results carry `legal_menu_size` per test.
+- **Full 20-test results (2026-12-03)** — the conditions change the game entirely:
+
+| Condition | Agents-A1-4B Q4_K_M | gemma-4-e2b |
+|---|---|---|
+| free generation | 8.5 | 5.2 |
+| `--grammar` | **49.5** (95% legal, 100% parse) | **49.5** (95% legal, 100% parse) |
+| `--legal-menu` | **56.0** (95% legal) | 46.0 (85% legal) |
+
+  Mate-in-1 category jumped from **0 for every model ever tested** to **44–54** — the board understanding was always there; *generation* was the bottleneck. Menu slightly beats grammar for the best model (choosing from 20–40 moves gives the model signal a bare mask doesn't), while grammar guarantees legality for any model that can follow a menu at all. The menu's weak link is instruction-following: ~15% of gemma's answers ignored the list.
+- Note: these conditions change the benchmark's meaning (legality is granted, not measured) — always keep the free-condition run as the reference column.
+
 ### Zoo sweep — paused at 31/176 (2026-12-03)
 
 Every registered model runs the 20-test suite one server at a time (`scripts/run_zoo_sweep.sh`, 14K budgets, thinking off, native-ctx guard, systemd scope escape). **The sweep is paused** at 31 attempted: 15 complete, 3 interrupted partials, 13 earlier-failed launches pending the retry pass (which now skips rambler-class models — see below).

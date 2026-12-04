@@ -30,3 +30,5 @@ export function gamePrompt(game) {
 }
 
 export const CHAT_SYSTEM = 'You are a strong chess engine. Reply with ONLY the best move in UCI notation (like e2e4, or e7e8q for promotion). No explanation, no extra words.';
+
+export { menuPrompt } from './legal_constraints.mjs';

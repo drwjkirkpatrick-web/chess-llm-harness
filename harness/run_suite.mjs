@@ -7,7 +7,8 @@ import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } fr
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFEN, applyAnswer, movesVerbose, isCheckmate, inCheck, material } from './chess_bridge.mjs';
-import { uciPrompt, CHAT_SYSTEM } from './prompts.mjs';
+import { uciPrompt, CHAT_SYSTEM, menuPrompt } from './prompts.mjs';
+import { legalUcis, uciGrammar } from './legal_constraints.mjs';
 import { askModel } from './llm_client.mjs';
 import { startServer, stopServer } from './server_manager.mjs';
 
@@ -29,9 +30,16 @@ const limit = limitIdx > -1 ? parseInt(process.argv[limitIdx + 1], 10) : null;
 const tempIdx = process.argv.indexOf('--temp');
 const tempOverride = tempIdx > -1 ? parseFloat(process.argv[tempIdx + 1]) : null;
 const tag = tempIdx > -1 ? `-temp${tempOverride}` : '';
+// Inference-time legality conditions (see README "Legality conditions"):
+//  --legal-menu : prompt lists every legal move; model chooses from the menu
+//  --grammar    : llama-server grammar-masks output to this position's legal moves
+const legalMenu = process.argv.includes('--legal-menu');
+const grammarMode = process.argv.includes('--grammar');
+if (legalMenu && grammarMode) { console.error('pick one condition: --legal-menu or --grammar'); process.exit(2); }
+const condition = legalMenu ? 'menu' : grammarMode ? 'grammar' : null;
 
 const suite = JSON.parse(readFileSync(resolve(ROOT, 'harness/suite_compiled.json'), 'utf8'));
-const outPath = resolve(ROOT, `results/suite-${alias}${tag}.json`);
+const outPath = resolve(ROOT, `results/suite-${alias}${tag}${condition ? `-${condition}` : ''}.json`);
 mkdirSync(resolve(ROOT, 'results'), { recursive: true });
 
 // resume support
@@ -121,7 +129,11 @@ async function main() {
       testsRun++;
       const fen = test.compiled_fen;
       const game = loadFEN(fen);
-      const prompt = uciPrompt(game);
+      const legal = legalUcis(game);
+      let prompt = uciPrompt(game);
+      let grammar = null;
+      if (condition === 'menu') prompt = menuPrompt(prompt, legal);
+      if (condition === 'grammar' && legal.length) grammar = uciGrammar(legal);
       let resp = null;
       const cfgEff = tempOverride != null ? { ...cfg, temp: tempOverride } : cfg;
       try {
@@ -132,6 +144,7 @@ async function main() {
           // 14K answers at 12 t/s ≈ 19 min: the timeout must never be what
           // truncates a test (Walker's rule: a truncated test isn't useful)
           timeoutMs: 1200000,
+          grammar,
         });
       } catch (e) {
         results[test.id] = { id: test.id, category: test.category, kind: test.kind ?? 'find_move', verdict: 'server_error', score: 0.0, error: String(e).slice(0, 200) };
@@ -143,6 +156,9 @@ async function main() {
       const g = gradeTest(test, answer, loadFEN(test.compiled_fen), resp.text);
       results[test.id] = {
         id: test.id, category: test.category, kind: test.kind ?? 'find_move',
+        condition,
+        legal_menu_size: condition ? legal.length : null,
+        grammar_enforced: condition === 'grammar' ? (grammar ? !resp.fallback_raw : null) : null,
         truth_uci: test.truth?.exact?.[0] ?? null,
         answer_uci: answer.uci, answer_san: answer.san ?? null,
         verdict: g.verdict, score: g.score,
