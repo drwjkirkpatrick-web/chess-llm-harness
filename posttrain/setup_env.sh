@@ -4,6 +4,9 @@
 # then transformers/peft/accelerate/sentencepiece (+ bitsandbytes + gguf if available).
 set -euo pipefail
 P=/usr/bin/python3.10
+# every python/pip call must run with PYTHONPATH unset (Hermes shell injects a
+# py3.14 venv whose numpy C-extensions poison 3.10 imports)
+P="env -u PYTHONPATH $P"
 $P -m pip install --quiet --upgrade pip wheel
 
 JET=torch

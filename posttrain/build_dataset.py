@@ -10,8 +10,16 @@ Usage (smoke):  python3.10 posttrain/build_dataset.py --max-pairs 800 --max-byte
 Usage (full):   python3.10 posttrain/build_dataset.py --max-pairs 120000 \
                   --url https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst
 """
-import argparse, io, json, random, subprocess, sys
+import argparse, io, json, random, subprocess, sys, os
 from pathlib import Path
+
+# The Hermes shell injects a Python-3.14 venv into PYTHONPATH; its numpy C-extensions
+# shadow our 3.10 ones (documented pitfall). Re-exec in a clean env before ANY import
+# that touches compiled wheels.
+if os.environ.get("PYTHONPATH"):
+    _clean = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    os.execve(sys.executable, [sys.executable] + sys.argv, _clean)
+
 import chess, chess.pgn
 
 BASE_URL = "https://database.lichess.org/standard/lichess_db_standard_rated_2016-01.pgn.zst"

@@ -12,8 +12,14 @@ Quick start:
 Fits 8 GB: 4-bit NF4 when bitsandbytes is importable, else bf16 + LoRA
 (small models) with gradient checkpointing.
 """
-import argparse, json, random
+import argparse, json, random, sys, os
 from pathlib import Path
+
+# Clean-env re-exec: the Hermes shell's PYTHONPATH points at a Python-3.14 venv whose
+# numpy C-extensions are unusable under 3.10 (see posttrain/README "PYTHONPATH poison").
+if os.environ.get("PYTHONPATH"):
+    _clean = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    os.execve(sys.executable, [sys.executable] + sys.argv, _clean)
 
 import torch
 from torch.utils.data import Dataset
