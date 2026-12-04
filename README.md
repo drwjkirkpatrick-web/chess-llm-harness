@@ -194,6 +194,21 @@ results/                leaderboards, per-test verdicts, arena history, adhoc ex
 run_benchmark.sh        end-to-end driver (curated | zoo [N] | all | aliases)
 ```
 
+## Post-training first results (Dec 4, 2026)
+
+The repo's SFT pipeline (`posttrain/`) produced `chess-smol360-chess`: SmolLM2-360M-Instruct + bf16-LoRA r32 on Lichess pairs (55% menu-choice / 32% free-UCI / 13% list-legal), verified byte-parity with harness prompts. Scored under all three conditions against the zoo leaders:
+
+| Model | free-gen | `--legal-menu` | `--grammar` |
+|---|---|---|---|
+| **chess-smol360-chess (16K pairs)** | 1.7 (5% legal) | **55.5** (95% legal) | 46.2 (95% legal) |
+| chess-smol360-chess-40k (40K pairs) | 1.7 (5% legal) | 47.7 (90% legal) | 46.2 (95% legal) |
+| Agents-A1-4B-Q4_K_M (zoo leader, ~11× larger) | 5.0 | 52.8 | 49.5 |
+| gemma-4-e2b (zoo reference) | 7.0 | 46.0 | 49.5 |
+
+- **A 360M SFT student outperformed the best zoo model under `--legal-menu` (55.5 vs 52.8)** at ~1/10 the parameters, winning mate-in-1 52→44 and openings 57→35.
+- **Data scaling plateaus fast**: 2.5× pairs (16K→40K) did not help (menu 47.7; free/grammar unchanged) — the 360M base saturates around 16K pairs.
+- Free-generation legality (5%) remains the gap vs. *selection* (95%) — the post-training ladder targets it with more capacity (1.7B+) or GRPO with the chess.js verifier on top of SFT.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
