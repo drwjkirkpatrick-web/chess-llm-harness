@@ -101,28 +101,33 @@ Latest runs live in `results/` — `leaderboard.md` (suite quality + Elo), `suit
 | smollm2-135m-chess (Q8_0) | 0 | 100 | 0 | 75.8 |
 | smollm2-135m-chess (F16) | 0 | 100 | 0 | 61.6 |
 
-### Zoo sweep — 176 models under the standing greedy settings (2026-12-03, in progress)
+### Zoo sweep — paused at 31/176 (2026-12-03)
 
-Every registered model runs the 20-test suite one server at a time (`scripts/run_zoo_sweep.sh`, 14K budgets, thinking off, native-ctx guard, systemd scope escape). Interim standings from the first 18 attempted / 11 completed runs:
+Every registered model runs the 20-test suite one server at a time (`scripts/run_zoo_sweep.sh`, 14K budgets, thinking off, native-ctx guard, systemd scope escape). **The sweep is paused** at 31 attempted: 15 complete, 3 interrupted partials, 13 earlier-failed launches pending the retry pass (which now skips rambler-class models — see below).
+
+**Ramblers are excluded going forward**: eight models that burn their whole budget in fog with no chess signal per GPU-hour (LFM3-1.7B-QAD, VibeThinker-3B, smallthinker-3b at 70 min/20 tests, the clef-flash 9B family, decider-2b at 60 min/8 tests) are marked `exclude_sweep: "rambler_gas"` in the registry. The lesson stands in the settings guide: **inflating the token budget fixes truncation, not skill**.
+
+Interim standings from the 15 completed suites (all under the standing greedy settings):
 
 | Rank so far | Model | Quality /100 | Played a real move | Notes |
 |---|---|---|---|---|
-| 1 | **gemma-4-E4B-it-qat-UD-Q4_K_XL** | **8.5** | 13/20 | current leader; also saw through a trap (`legal_not_fooled`); half its answers too wordy to parse |
-| 2 | Ornith-1.0-9B-MTP-IQ3_M | 6.8 | 3/20 | 1 exact move + fewest hallucinations in its class |
-| 2 | hermes3-3b (Q4 and Q5 quants agree at 6.8) | 6.8 | 2–4/20 | quant-insensitive |
-| 4 | Qwen2.5-Coder-7B-Instruct-Q4_K_M | 5.2 | 3/20 | coder model outplays most chat models |
+| 1 | **gemma-4-E4B-it-qat-UD-Q4_K_XL** | **8.5** | 13/20 | current leader; saw through a trap (`legal_not_fooled`); half its answers too wordy to parse |
+| 1 | **Agents-A1-4B-Q4_K_M** | **8.5** | 3/20 | ties the leader with surgical efficiency |
+| 3 | Ornith-1.0-9B-MTP-IQ3_M | 6.8 | 3/20 | 1 exact + 1 alternative; fewest hallucinations in its weight class |
+| 3 | hermes3-3b (Q4 & Q5 quants agree) | 6.8 | 2–4/20 | quant-insensitive |
+| 5 | Qwen2.5-Coder-7B-Instruct-Q4_K_M | 5.2 | 3/20 | coder model outplays most chat models |
 | 5 | gemma-4-e2b | 5.2 | 3/20 | |
-| 6 | Qwen3.5-4B / gemma-4-E4B-it-Q4_K_M | 3.5 | 2–12/20 | the plain E4B parses nothing (10 unparseable) |
-| 8 | minicpm5-2b | 1.7 | 1/20 | thinking off required, still loses board sense |
-| 9 | smollm2-135m-chess Q8_0 + F16 | 0 | 0/20 | 20/20 illegal both quants — specialization isn't skill |
+| 7 | Qwen3.5-4B / decider-4b / gemma-4-E4B-it-Q4_K_M | 3.5 | 2–12/20 | plain E4B parses nothing |
+| 10 | minicpm5-2b / botpsy-0.8b pair | 0–1.7 | 1/20 | botpsy 0.8b is the smallest model ever to play a legal move here |
+| last | smollm2-135m-chess Q8_0 + F16 | 0 | 0/20 | 20/20 illegal both quants — specialization isn't skill |
 
-Early observations across the fresh runs:
+Early observations across fresh runs:
 
-- **Illegality is the universal bottleneck**: typical profile across completed models is ~85% illegal / ~10% legal-but-not-best / ~5% exact — the same shape the first run found, now replicated across model families.
-- **Quality does not track parseability** — the E4B QAT leader parses only 50% of prompts yet out-scores everything; conversely 100%-parse models can score 0.
-- **Quant twins agree**: hermes3 Q4 vs Q5 same score (6.8); smollm2 Q8_0 vs F16 identical (0) — quantization is not the variable here.
-- **Model size helps but not enough**: the 7-9B class (E4B QAT, Ornith, Coder-7B) tops the table; the 135M-3B class clusters at 0-6.8.
-- **Launched-fail so far (5)**: the four F16-era 6-8 GB files (mtp-gemma-E4B Q8_0 ×2, Nemotron-Bolt-E4B, ornith-9B Q4_K_M) and raon-1-nano (new-arch build) hit server health timeouts; the sweep is resumable, so failed models are retried on a second pass.
+- **Illegality is the universal bottleneck**: ~85% illegal / ~10% legal-but-not-best / ~5% exact across families.
+- **Quality does not track parseability** — the E4B QAT leader parses only 50% of prompts yet out-scores everything.
+- **Quant twins agree**: hermes3 Q4/Q5 (6.8), smollm2 Q8_0/F16 (0) — quantization is not the variable.
+- **Only 3 of 15 models landed an exact move.**
+- **Resume state**: ~140 of 176 remain untested (the excluded ramblers are dropped from the queue); a retry pass will clear the 13 launch-failures with GUI-off RAM headroom.
 
 Final leaderboard + aggregation run when the sweep completes (`node harness/aggregate.mjs`).
 

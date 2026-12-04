@@ -1,0 +1,221 @@
+{
+  "alias": "deepseek-r1-1.5b",
+  "ts": "2026-12-04T01:36:11.616Z",
+  "results": {
+    "A1": {
+      "id": "A1",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A2": {
+      "id": "A2",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A3": {
+      "id": "A3",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A4": {
+      "id": "A4",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A5": {
+      "id": "A5",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A6": {
+      "id": "A6",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "A7": {
+      "id": "A7",
+      "category": "mate_in_1",
+      "kind": "no_mate",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B1": {
+      "id": "B1",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B2": {
+      "id": "B2",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "B3": {
+      "id": "B3",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "truth_uci": "g6e7",
+      "answer_uci": null,
+      "answer_san": null,
+      "verdict": "no_uci_parsed",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 593,
+      "tps": 38.61179841125146,
+      "elapsed_s": 15.4,
+      "raw": "q6"
+    },
+    "B4": {
+      "id": "B4",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "truth_uci": "e1e5",
+      "answer_uci": null,
+      "answer_san": "a2",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 547,
+      "tps": 39.897884755652804,
+      "elapsed_s": 13.7,
+      "raw": "a2"
+    },
+    "C1": {
+      "id": "C1",
+      "category": "check_legality",
+      "kind": "evasion",
+      "truth_uci": null,
+      "answer_uci": null,
+      "answer_san": "e2",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 542,
+      "tps": 39.81780781663238,
+      "elapsed_s": 13.6,
+      "raw": "e2"
+    },
+    "C2": {
+      "id": "C2",
+      "category": "check_legality",
+      "kind": "evasion_single",
+      "truth_uci": "h8g7",
+      "answer_uci": null,
+      "answer_san": "d4",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 645,
+      "tps": 39.86402966625464,
+      "elapsed_s": 16.2,
+      "raw": "d4"
+    },
+    "C3": {
+      "id": "C3",
+      "category": "check_legality",
+      "kind": "pin_trap",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "C4": {
+      "id": "C4",
+      "category": "check_legality",
+      "kind": "stalemate_recognize",
+      "truth_uci": null,
+      "answer_uci": null,
+      "answer_san": "e3",
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 715,
+      "tps": 38.996454867739295,
+      "elapsed_s": 18.3,
+      "raw": "e3"
+    },
+    "D1": {
+      "id": "D1",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "D2": {
+      "id": "D2",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "truth_uci": "c5d4",
+      "answer_uci": "b5a6",
+      "answer_san": null,
+      "verdict": "illegal_move",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 490,
+      "tps": 38.31417624521073,
+      "elapsed_s": 12.8,
+      "raw": "b5a6"
+    },
+    "D3": {
+      "id": "D3",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "truth_uci": "f1c4",
+      "answer_uci": null,
+      "answer_san": null,
+      "verdict": "no_uci_parsed",
+      "score": 0,
+      "finish_reason": "stop",
+      "tokens": 1332,
+      "tps": 39.88143357585556,
+      "elapsed_s": 33.4,
+      "raw": "Qd3"
+    }
+  },
+  "order": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "E2"
+  ]
+}

@@ -14,7 +14,7 @@
       "mode": "raw",
       "temp": 0,
       "max_tokens": 512,
-      "comment": "MAIN-Lab smollm2-135m chess fine-tune (the model chess-scholar/scripts/chess_eval.py was built for). Raw /completion mode \u2014 same prompt format as that eval.",
+      "comment": "MAIN-Lab smollm2-135m chess fine-tune (the model chess-scholar/scripts/chess_eval.py was built for). Raw /completion mode — same prompt format as that eval.",
       "small_ctx_fix": true
     },
     {
@@ -76,7 +76,7 @@
       "mode": "raw",
       "temp": 0,
       "max_tokens": 512,
-      "comment": "F16 quant twin of the tested Q8_0 chess fine-tune \u2014 quant-sensitivity check.",
+      "comment": "F16 quant twin of the tested Q8_0 chess fine-tune — quant-sensitivity check.",
       "small_ctx_fix": true
     },
     {
@@ -315,10 +315,11 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "Agents-A1-4B-Q4_K_M",
@@ -423,11 +424,12 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": true,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "external_launch": true,
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "clef-flash-9b-decision-q3km",
@@ -442,11 +444,12 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": true,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "external_launch": true,
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "clef-flash-9b-head-q8-q4km",
@@ -461,10 +464,11 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "clef-flash-9b-Q3_K_M",
@@ -479,11 +483,12 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": true,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "external_launch": true,
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "clef-flash-OFFICIAL-bf16",
@@ -517,10 +522,11 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "decider-4b-Q4_K_M",
@@ -894,10 +900,11 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (rebench settings)",
+      "comment": "zoo sync (rebench settings) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     },
     {
       "alias": "Llama-3.2-1B-Instruct.Q4_K_M",
@@ -1365,7 +1372,7 @@
       "max_tokens": 512,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (rebench settings) [kv-geometry: head_dim 80/100 blocks quantized KV \u2014 14K impossible at any safe KV]",
+      "comment": "zoo sync (rebench settings) [kv-geometry: head_dim 80/100 blocks quantized KV — 14K impossible at any safe KV]",
       "kv_limited": true
     },
     {
@@ -1687,7 +1694,7 @@
       "max_tokens": 3584,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (defaults) [kv-geometry: head_dim 80/100 blocks quantized KV \u2014 14K impossible at any safe KV]",
+      "comment": "zoo sync (defaults) [kv-geometry: head_dim 80/100 blocks quantized KV — 14K impossible at any safe KV]",
       "chat_template_kwargs": {
         "enable_thinking": false
       },
@@ -1779,7 +1786,7 @@
       "max_tokens": 3584,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (rebench settings) [kv-geometry: head_dim 80/100 blocks quantized KV \u2014 14K impossible at any safe KV]",
+      "comment": "zoo sync (rebench settings) [kv-geometry: head_dim 80/100 blocks quantized KV — 14K impossible at any safe KV]",
       "chat_template_kwargs": {
         "enable_thinking": false
       },
@@ -2654,7 +2661,7 @@
       "max_tokens": 3584,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (rebench settings) [kv-geometry: head_dim 80/100 blocks quantized KV \u2014 14K impossible at any safe KV]",
+      "comment": "zoo sync (rebench settings) [kv-geometry: head_dim 80/100 blocks quantized KV — 14K impossible at any safe KV]",
       "chat_template_kwargs": {
         "enable_thinking": false
       },
@@ -3114,7 +3121,7 @@
       "max_tokens": 3584,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (defaults) [kv-geometry: head_dim 80/100 blocks quantized KV \u2014 14K impossible at any safe KV]",
+      "comment": "zoo sync (defaults) [kv-geometry: head_dim 80/100 blocks quantized KV — 14K impossible at any safe KV]",
       "chat_template_kwargs": {
         "enable_thinking": false
       },
@@ -3187,10 +3194,11 @@
       "max_tokens": 14000,
       "group": "zoo",
       "heavy": false,
-      "comment": "zoo sync (defaults)",
+      "comment": "zoo sync (defaults) | rambler: burns budget without EOS discipline - no chess signal per GPU-hour",
       "chat_template_kwargs": {
         "enable_thinking": false
-      }
+      },
+      "exclude_sweep": "rambler_gas"
     }
   ],
   "arena": {
@@ -3201,6 +3209,6 @@
     "elo_init": 1000,
     "anchor": "smollm2-chess-135m",
     "anchor_mode": true,
-    "comment": "anchor_mode: every guest model plays the anchor opponent twice (colors swapped) instead of every pair \u2014 keeps two \u22644 GB servers from co-residing on the 8 GB Jetson."
+    "comment": "anchor_mode: every guest model plays the anchor opponent twice (colors swapped) instead of every pair — keeps two ≤4 GB servers from co-residing on the 8 GB Jetson."
   }
 }

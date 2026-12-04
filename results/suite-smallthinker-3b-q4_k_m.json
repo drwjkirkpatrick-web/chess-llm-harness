@@ -1,6 +1,31 @@
 {
   "alias": "smallthinker-3b-q4_k_m",
-  "ts": "2026-12-03T23:09:07.108Z",
+  "ts": "2026-12-03T23:24:12.730Z",
+  "summary": {
+    "alias": "smallthinker-3b-q4_k_m",
+    "ts": "2026-12-03T23:24:12.730Z",
+    "smoke": false,
+    "temp": 0,
+    "ctx": 15360,
+    "ctx_native": null,
+    "short_ctx_warning": false,
+    "token_budget": 14000,
+    "tests_done": 0,
+    "tests_total": 20,
+    "quality_score": 0,
+    "answer_quality": 0,
+    "parse_rate": 0,
+    "move_success_rate": 0,
+    "per_category": {
+      "mate_in_1": null,
+      "tactics_material": null,
+      "check_legality": null,
+      "opening_theory": null,
+      "endgame_promotion": null
+    },
+    "avg_tps": null,
+    "avg_completion_tokens": null
+  },
   "results": {
     "A1": {
       "id": "A1",
@@ -85,6 +110,78 @@
     "B4": {
       "id": "B4",
       "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "C1": {
+      "id": "C1",
+      "category": "check_legality",
+      "kind": "evasion",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "C2": {
+      "id": "C2",
+      "category": "check_legality",
+      "kind": "evasion_single",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "C3": {
+      "id": "C3",
+      "category": "check_legality",
+      "kind": "pin_trap",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "C4": {
+      "id": "C4",
+      "category": "check_legality",
+      "kind": "stalemate_recognize",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "D1": {
+      "id": "D1",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "D2": {
+      "id": "D2",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "D3": {
+      "id": "D3",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "E1": {
+      "id": "E1",
+      "category": "endgame_promotion",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "TypeError: fetch failed"
+    },
+    "E2": {
+      "id": "E2",
+      "category": "endgame_promotion",
       "kind": "find_move",
       "verdict": "server_error",
       "score": 0,

@@ -1,0 +1,213 @@
+{
+  "alias": "clef-flash-9b-decision-q3km",
+  "ts": "2026-12-03T23:31:22.405Z",
+  "summary": {
+    "alias": "clef-flash-9b-decision-q3km",
+    "ts": "2026-12-03T23:31:22.405Z",
+    "smoke": false,
+    "temp": 0,
+    "ctx": 15360,
+    "ctx_native": null,
+    "short_ctx_warning": false,
+    "token_budget": 14000,
+    "tests_done": 0,
+    "tests_total": 20,
+    "quality_score": 0,
+    "answer_quality": 0,
+    "parse_rate": 0,
+    "move_success_rate": 0,
+    "per_category": {
+      "mate_in_1": null,
+      "tactics_material": null,
+      "check_legality": null,
+      "opening_theory": null,
+      "endgame_promotion": null
+    },
+    "avg_tps": null,
+    "avg_completion_tokens": null
+  },
+  "results": {
+    "A1": {
+      "id": "A1",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "A2": {
+      "id": "A2",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "A3": {
+      "id": "A3",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "A4": {
+      "id": "A4",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "A5": {
+      "id": "A5",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "A6": {
+      "id": "A6",
+      "category": "mate_in_1",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "A7": {
+      "id": "A7",
+      "category": "mate_in_1",
+      "kind": "no_mate",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "B1": {
+      "id": "B1",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "B2": {
+      "id": "B2",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "B3": {
+      "id": "B3",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "B4": {
+      "id": "B4",
+      "category": "tactics_material",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "C1": {
+      "id": "C1",
+      "category": "check_legality",
+      "kind": "evasion",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "C2": {
+      "id": "C2",
+      "category": "check_legality",
+      "kind": "evasion_single",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "C3": {
+      "id": "C3",
+      "category": "check_legality",
+      "kind": "pin_trap",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "C4": {
+      "id": "C4",
+      "category": "check_legality",
+      "kind": "stalemate_recognize",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "D1": {
+      "id": "D1",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "D2": {
+      "id": "D2",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "D3": {
+      "id": "D3",
+      "category": "opening_theory",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "E1": {
+      "id": "E1",
+      "category": "endgame_promotion",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    },
+    "E2": {
+      "id": "E2",
+      "category": "endgame_promotion",
+      "kind": "find_move",
+      "verdict": "server_error",
+      "score": 0,
+      "error": "Error: llama-server 501: {\"error\":{\"code\":501,\"message\":\"This model is a decision model without text generation, use /v1/systemone\",\"type\":\"not_supported_error\"}}"
+    }
+  },
+  "order": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "D1",
+    "D2",
+    "D3",
+    "E1",
+    "E2"
+  ]
+}

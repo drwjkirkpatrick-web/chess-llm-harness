@@ -18,8 +18,17 @@ i=0
 for a in $ALIASES; do
   i=$((i+1))
   res="results/suite-$a.json"
-  if [ -s "$res" ]; then
-    echo "[$i/$total] SKIP (existing) $a" | tee -a "$PROG"
+  # skip: already complete, or explicitly excluded (ramblers / dead weight)
+  if [ -s "$res" ] && node -e "
+    const s=require('./results/suite-$a.json').summary||{};
+    process.exit(s.tests_done===20?0:2);" 2>/dev/null; then
+    echo "[$i/$total] SKIP (complete) $a" | tee -a "$PROG"
+    continue
+  fi
+  if node -e "
+    const m=require('./config/models.json').models.find(x=>x.alias==='$a');
+    process.exit(m&&m.exclude_sweep?1:0);" 2>/dev/null; then
+    echo "[$i/$total] SKIP (excluded) $a" | tee -a "$PROG"
     continue
   fi
   echo "[$i/$total] START $a $(date +%H:%M:%S)" | tee -a "$PROG"
