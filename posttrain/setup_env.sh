@@ -1,3 +1,4 @@
+env -u PYTHONPATH /usr/bin/python3.10 -m pip install --quiet "numpy==1.26.4"  # NVIDIA torch 2.5 wheel needs the numpy-1.x bridge
 #!/usr/bin/env bash
 # setup_env.sh — Jetson training env for chess post-training (python3.10).
 # Installs torch (JetPack 6 / CUDA 12.6 wheel index preferred, PyPI fallback),

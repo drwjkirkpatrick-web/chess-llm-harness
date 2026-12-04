@@ -67,6 +67,7 @@ def main():
     ap.add_argument("--base", required=True, help="HF model id (safetensors, NOT gguf)")
     ap.add_argument("--data", default="posttrain/data")
     ap.add_argument("--out", default="posttrain/out/model")
+    ap.add_argument("--max-train", type=int, default=0, help="cap train pairs (0 = all); wall-clock throttle")
     ap.add_argument("--max-len", type=int, default=1024)
     ap.add_argument("--epochs", type=float, default=2.0)
     ap.add_argument("--lr", type=float, default=1e-4)
@@ -74,6 +75,7 @@ def main():
     ap.add_argument("--ga", type=int, default=16)
     ap.add_argument("--lora-r", type=int, default=32)
     ap.add_argument("--smoke", action="store_true", help="tiny run to prove the pipeline")
+    ap.add_argument("--no-4bit", action="store_true", help="force bf16-LoRA even if bitsandbytes is importable")
     ap.add_argument("--save-merged", action="store_true")
     args = ap.parse_args()
     set_seed(42)
@@ -82,11 +84,11 @@ def main():
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     load_kwargs = dict(torch_dtype=torch.bfloat16, device_map="cuda:0", use_cache=False)
-    if HAS_BNB:
+    if HAS_BNB and not args.no_4bit:
         load_kwargs.update(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16,
                            bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True)
     model = AutoModelForCausalLM.from_pretrained(args.base, **load_kwargs)
-    if HAS_BNB:
+    if HAS_BNB and not args.no_4bit:
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
     model.gradient_checkpointing_enable()
     model.enable_input_require_grads()
@@ -103,15 +105,17 @@ def main():
         train.recs = train.recs[: 8 * args.bs]
         val.recs = val.recs[:4]
         args.epochs = 1.0
-    print(f"train={len(train)} val={len(val)} | 4bit={HAS_BNB}")
+    elif args.max_train:
+        train.recs = train.recs[: args.max_train]
+    print(f"train={len(train)} val={len(val)} | 4bit={HAS_BNB and not args.no_4bit}")
 
     out_dir = Path(args.out)
     targs = TrainingArguments(
         output_dir=str(out_dir), num_train_epochs=args.epochs,
         per_device_train_batch_size=args.bs, gradient_accumulation_steps=args.ga,
-        per_device_eval_batch_size=args.bs, eval_strategy="steps" if args.smoke is False else "no",
-        eval_steps=100, save_strategy="no", logging_steps=10, learning_rate=args.lr,
-        lr_scheduler_type="cosine", warmup_ratio=0.03, bf16=True, optim="paged_adamw_8bit" if HAS_BNB else "adamw_torch",
+        per_device_eval_batch_size=args.bs, eval_strategy="no",
+        save_strategy="no", logging_steps=10, learning_rate=args.lr,
+        lr_scheduler_type="cosine", warmup_ratio=0.03, bf16=True, optim="paged_adamw_8bit" if (HAS_BNB and not args.no_4bit) else "adamw_torch",
         report_to=[], remove_unused_columns=False, seed=42,
     )
     trainer = Trainer(model=model, args=targs, train_dataset=train, eval_dataset=val)

@@ -6,6 +6,8 @@ set -euo pipefail
 MERGED="${1:?path to merged model dir}"
 NAME="${2:?output alias/name, e.g. chess-hermes3-3b}"
 LLAMA_DIR="$HOME/llama.cpp"
+# the Hermes shell's PYTHONPATH poisons numpy imports (py3.14 venv); drop it
+unset PYTHONPATH
 P=/usr/bin/python3.10
 
 "$P" -m pip install --quiet gguf sentencepiece
