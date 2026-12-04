@@ -3235,6 +3235,42 @@
       "chat_template_kwargs": {
         "enable_thinking": false
       }
+    },
+    {
+      "alias": "chess-smol360-chess-F16",
+      "path": "~/models/chess-smol360-chess-F16.gguf",
+      "size_hint": "0.73 GB",
+      "port": 8116,
+      "ctx": 15360,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "chat",
+      "temp": 0.0,
+      "max_tokens": 14000,
+      "group": "zoo",
+      "heavy": false,
+      "comment": "zoo sync (defaults)",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    {
+      "alias": "chess-smol360-chess-Q4_K_M",
+      "path": "~/models/chess-smol360-chess-Q4_K_M.gguf",
+      "size_hint": "0.27 GB",
+      "port": 8117,
+      "ctx": 15360,
+      "kv": "f16",
+      "batch": 256,
+      "mode": "chat",
+      "temp": 0.0,
+      "max_tokens": 14000,
+      "group": "zoo",
+      "heavy": false,
+      "comment": "zoo sync (defaults)",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
     }
   ],
   "arena": {
