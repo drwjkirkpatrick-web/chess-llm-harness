@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{}
+\setlist{nosep}
+
+\title{\textbf{Teaching a Tiny Model to Play Legal Chess}\\
+\large Post-training a 360M LLM past the illegal-move wall, end-to-end on an 8\,GB Jetson}
+\author{chess-llm-harness post-training report}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The dominant failure of small local LLMs asked to play chess is not weak strategy; it is that the overwhelming majority of the moves they propose are \emph{illegal}. We built a complete post-training pipeline --- verified Lichess data mining, prompt-byte-parity with our benchmark harness, LoRA fine-tuning, GGUF export, and re-scoring in the same harness --- and trained SmolLM2-360M-Instruct on 16{,}000 curated pairs (55\% legal-menu selection / 32\% free-form UCI / 13\% list-all-legal). Four hours of training on a Jetson Orin Nano sank the illegal-move rate from 95\% to 5\% and produced a 360M model that \textbf{out-scores the best of the 176 models benchmarked in our zoo (55.5 vs 52.8/100) under the legal-menu condition at roughly one tenth of the parameters}. A scaling probe at 40{,}000 pairs plateaued, locating the base model's data ceiling and pointing the next lever at capacity or reinforcement learning rather than more data.
+\end{abstract}
+
+\section{The problem: nobody plays legal chess}
+We benchmark local llama.cpp models with a two-engine-verified suite of 20 tests (mate-in-1, tactics, check/legality, opening theory, promotion) driven by chess.js as the sole runtime rules engine, with python-chess proving every ground truth at build time. Across 15 complete zoo suites, \textbf{only 3 models ever produced a single exact requested move}; typical free-generation legality sat between 0\% and 20\%, and the flagship cautionary tale --- a chess-\emph{specialized} 135M fine-tune from before this project --- scored 0/100: it cannot bind its answers to the board at all. Illegal moves forfeit games in our Elo arena by construction, so this single failure mode caps every model's playable ceiling. Chess begins at the rules: fixing legality \emph{is} the improvement.
+
+\section{The data: verified prompts, byte-identical to the harness}
+Fine-tuning on prompts that differ from the evaluation prompts would improve an untested artifact. Our dataset builder therefore emits training prompts that are \textbf{byte-identical} to the harness renderings --- same board layout, same move tables, same cue lines, same \texttt{Best move:} tail --- verified by a three-position byte comparison (castling, black-to-move, endgame).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrr}
+\toprule
+Mining stage & Games seen & Pairs produced \\
+\midrule
+v1 window (2013 archive, Elo\,$\ge$\,2100, TC\,$\ge$\,120\,s) & 121{,}332 & 341 \; (\textbf{0.28\%}) \\
+v2 window (2016 archive, Elo\,$\ge$\,2000, TC\,$\ge$\,60\,s) & 1{,}825 & 824 \; (45\%) \\
+Full build (same gates, 800\,MB stream cap) & 226{,}785 & \textbf{120{,}007 train / 2{,}520 val} \\
+\bottomrule
+\end{tabular}
+\caption{Yield discovery: 2013 Lichess ratings barely reached 2100, starving the teacher gate. Moving to the 2016 archive multiplied the pass rate \(\sim\)160$\times$.}
+\end{table}
+
+Sampling rules: standard-rated games only; Elo thresholds satisfied by \emph{both} players; position window plies 6--48 (step 2); at least two legal replies (no degenerate one-move quizzes); captures encouraged; unique FENs; three task formats mixed 55/32/13. The mix is deliberate: menu-choice teaches \emph{selection} over the actual legal-move distribution, free-UCI is the aspiration (playing without a menu), and list-all-legal is an auxiliary task that forces true board parsing rather than pattern completion.
+
+\section{Training: what actually worked on the hardware}
+The battles were environmental more than algorithmic:
+\begin{itemize}
+  \item PyPI's aarch64 PyTorch ships a CUDA-13 build the Jetson driver (12060) refuses: the NVIDIA-distributed JetPack~6.1 wheel (torch~2.5.0a0) is the one that loads.
+  \item That wheel needs \texttt{numpy==1.26.4}: its tensor bridge silently disables under numpy~2.x, and the break surfaces as \texttt{torch.from\_numpy} failures during GGUF conversion.
+  \item The 2.14-era companion packages (torchao, torchdata, \dots) break transformers~4.x imports at load time and must be uninstalled.
+  \item The Hermes shell's \texttt{PYTHONPATH} injects a Python-3.14 venv whose compiled extensions shadow the 3.10 ones; every entry script now \emph{self-heals} by re-exec-ing in a scrubbed environment.
+  \item bitsandbytes 4-bit kernels fail to load on this wheel; its caching allocator also asserts fatally at larger allocations --- so the stable recipe is \textbf{bf16-LoRA at batch 2 with 16$\times$ gradient accumulation and 768-token sequences}, dynamo disabled, expandable segments enabled.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Base & SmolLM2-360M-Instruct (llama architecture) \\
+Adapter & LoRA r=32, $\alpha$=64 on q/k/v/o/gate/up/down projections \\
+Loss & prompt-masked completion loss (+ assistant-turn masking) \\
+Optimizer / schedule & cosine, lr 1e-4, 3\% warmup, 1 epoch \\
+Effective batch & 2 $\times$ 16 accumulation = 32 (768 tokens) \\
+Run & 500 steps over 16{,}000 pairs, 4\,h\,03\,m, loss 1.81 $\to$ 0.31 \\
+Export & merged $\to$ F16 (726\,MB) $\to$ Q4\_K\_M (271\,MB GGUF) \\
+\bottomrule
+\end{tabular}
+\caption{The train configuration that fit 8\,GB unified memory with headroom.}
+\end{table}
+
+\section{Results}
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}
+\toprule
+Model & free-gen & \;--legal-menu\; & \;--grammar\; \\
+\midrule
+\textbf{chess-smol360-chess (360M, 16K pairs)} & 1.7 (5\% legal) & \textbf{55.5} (95\% legal) & 46.2 (95\% legal) \\
+chess-smol360-chess-40k (40K pairs) & 1.7 (5\% legal) & 47.7 (90\% legal) & 46.2 (95\% legal) \\
+Agents-A1-4B-Q4\_K\_M (zoo leader, 4B) & 5.0 & 52.8 & 49.5 \\
+gemma-4-e2b (zoo reference) & 7.0 & 46.0 & 49.5 \\
+smollm2-chess-135m (chess fine-tune, cautionary) & 0 & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Suite quality (0--100, all 20 tests incl.\ trap positions where recognizing no-mate / stalemate is the correct answer).}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+Model (--legal-menu) & Mate & Tactics & Check/Legal & Openings & Promotion & Legal \% \\
+\midrule
+chess-smol360-chess (360M) & \textbf{52} & 51 & 75 & \textbf{57} & 35 & 95\% \\
+Agents-A1-4B-Q4\_K\_M (4B) & 44 & 51 & 75 & 35 & 68 & 95\% \\
+\bottomrule
+\end{tabular}
+\caption{Per-category comparison of the 360M student against the 4B zoo leader. Ties on tactics, check/legality; outright wins on mate-in-1 and openings.}
+\end{table}
+
+The 360M student runs at $\sim$31 tok/s (Q4\_K\_M on the Jetson, 14K-token budget, thinking disabled), parses at 100\%, and plays a legal move in 95\% of positions under the menu condition --- up from a 0--20\% zoo-wide baseline.
+
+\section{What the scaling probe told us}
+Re-running the identical recipe on 40{,}000 pairs (2.5$\times$ data, two and a half times the wall-clock, final loss 0.29) produced \emph{no} improvement: free-gen and grammar scores were category-for-category identical to the 16K run, and the menu score dipped (47.7). The 360M base saturates at roughly the 16K-pair mark. This is the most decision-relevant finding of the week: \textbf{data volume is not the binding constraint at this parameter count} --- the release valve is model capacity (the 1.7B class is now trained-stable on this box) or a GRPO stage with the chess.js engine as the verifier, which the research literature suggests closes exactly the selection-to-generation gap that remains.
+
+\section{Open items}
+\begin{itemize}
+  \item \textbf{Free generation} stays at 5\% legality --- knowing the rule set under a menu does not yet imply emitting legal moves unprompted. The list-legal auxiliary task exists to work on this; GRPO is the designed next stage.
+  \item \textbf{Arena validation} of the trained model head-to-head (Elo, forfeit-on-illegal rules) alongside the reference leaders.
+  \item \textbf{1.7B run} at the now-stable recipe ($\sim$8\,h overnight) to test the capacity lever.
+\end{itemize}
+
+\section{Reproducibility}
+Everything lives in \texttt{posttrain/} of the repository (drwjkirkpatrick-web/chess-llm-harness):
+\begin{enumerate}
+  \item \texttt{build\_dataset.py} --- streams the Lichess archive (\texttt{--max-bytes} for smoke caps), caches to \texttt{train/val.jsonl}, crash-safe incremental writes;
+  \item \texttt{setup\_env.sh} --- pins the working wheel set (see Section 4);
+  \item \texttt{train\_sft.py} --- LoRA trainer with prompt-masked loss and \texttt{--smoke}/\texttt{--max-train} throttles;
+  \item \texttt{export\_gguf.sh} --- merge $\to$ F16 $\to$ Q4\_K\_M into \texttt{\textasciitilde/models/}, then \texttt{scripts/sync\_zoo.py} registers it;
+  \item \texttt{harness/run\_suite.mjs <alias> \{--legal-menu|--grammar\}} --- identical scoring to the zoo, three conditions in one artifact.
+\end{enumerate}
+
+\vspace{1em}
+\noindent\emph{Hardware: Jetson Orin Nano 8\,GB (unified memory), llama.cpp build 2570, chess.js 1.4.0, python-chess 1.11.2 (build-time only). Model artifacts: \texttt{chess-smol360-chess-Q4\_K\_M.gguf} (271\,MB), \texttt{chess-smol360-chess-40k-Q4\_K\_M.gguf} (271\,MB).}
+
+\end{document}

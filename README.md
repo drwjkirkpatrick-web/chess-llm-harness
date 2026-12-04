@@ -196,6 +196,8 @@ run_benchmark.sh        end-to-end driver (curated | zoo [N] | all | aliases)
 
 ## Post-training first results (Dec 4, 2026)
 
+The full write-up lives in **[docs/post-training-report.pdf](docs/post-training-report.pdf)** (3 pages: pipeline, verified-byte-parity data, hardware recipe, results, scaling probe, repro steps). Headlines:
+
 The repo's SFT pipeline (`posttrain/`) produced `chess-smol360-chess`: SmolLM2-360M-Instruct + bf16-LoRA r32 on Lichess pairs (55% menu-choice / 32% free-UCI / 13% list-legal), verified byte-parity with harness prompts. Scored under all three conditions against the zoo leaders:
 
 | Model | free-gen | `--legal-menu` | `--grammar` |
